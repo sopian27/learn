@@ -261,3 +261,7 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | code-review | 6.3 | Lesson 6.3 - Cross-Service dan Cross-Team Impact Review.md | 2026-11-28 | Dibuat |
 | code-review | 6.4 | Lesson 6.4 - Technical Debt vs Kecepatan Delivery.md | 2026-11-28 | Dibuat |
 | warm-charisma | 1.4 | Lesson 1.4 - Karisma Hangat vs Karisma Manipulatif, Tes Etis Sebelum Pakai Teknik.md | 2026-11-28 | Dibuat |
+| warm-charisma | 2.1 | Lesson 2.1 - Sinyal Nonverbal Warmth.md | 2026-11-28 | Dibuat |
+| warm-charisma | 2.2 | Lesson 2.2 - Membuka Interaksi dengan Approachability.md | 2026-11-28 | Dibuat |
+| warm-charisma | 2.3 | Lesson 2.3 - Warmth dalam Kata-kata.md | 2026-11-28 | Dibuat |
+| warm-charisma | 2.4 | Lesson 2.4 - Kalibrasi Warmth ke Konteks.md | 2026-11-28 | Dibuat |
