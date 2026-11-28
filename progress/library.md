@@ -260,3 +260,4 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | code-review | 6.2 | Lesson 6.2 - Menilai Trade-off Arsitektur.md | 2026-11-28 | Dibuat |
 | code-review | 6.3 | Lesson 6.3 - Cross-Service dan Cross-Team Impact Review.md | 2026-11-28 | Dibuat |
 | code-review | 6.4 | Lesson 6.4 - Technical Debt vs Kecepatan Delivery.md | 2026-11-28 | Dibuat |
+| warm-charisma | 1.4 | Lesson 1.4 - Karisma Hangat vs Karisma Manipulatif, Tes Etis Sebelum Pakai Teknik.md | 2026-11-28 | Dibuat |

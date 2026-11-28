@@ -48,6 +48,42 @@
   Terapin: 
   Di obrolan pertama, tanya dan dengerin satu hal yang penting buat dia, baru sebut pengalaman lu kalau itu relevan.
 
-1.3 Enam dimensi kompetensi sosial Riggio, peta diagnostik diri
-1.4 Karisma hangat vs dingin/manipulatif, tes etis
+  # Enam dimensi kompetensi sosial Riggio, peta diagnostik diri
+
+  Karisma bukan satu sifat, tapi gabungan beberapa skill sosial yang bisa dipetakan dan dilatih satu-satu.
+
+  1. Emotional expressivity : Seberapa jelas perasaan lu keliatan lewat wajah, suara, gestur
+  2. Social initiative : Berani mulai interaksi
+  3. empathy : Nangkep perasaan dan sudut pandang orang
+  4. confidence : Tenang dan yakin di depan orang
+  5. authenticity : Konsisten antara yang lu bilang dan yang lu rasain
+  6. adaptability : Nyesuaiin gaya ke situasi dan orang
+
+  jangan di lakukan:
+  1. Pilih dimensi yang paling gampang diperbaiki, bukan yang paling berpengaruh.
+  2. Nyoba latihan enam dimensi sekaligus, lalu nyerah di minggu kedua.
+  3. jangan dipakai buat nge-label orang lain ("dia low empathy").
+
+  Aturan Emas: Sebelum minta orang lain berubah ke lu, tahu dulu bagian mana dari diri lu yang bikin orang susah mendekat.
+
+  Terapin: Pilih satu perilaku kecil (misalnya mengulang inti omongan orang sebelum menanggapi) dan lakuin di satu obrolan hari ini.
+  
+  # Karisma hangat vs dingin/manipulatif, tes etis
+
+  Teknik karisma itu netral. Hangat atau manipulatif ditentukan tujuan, keterbukaan info, dan kebebasan orang buat nolak.
+
+  karisma socialized / hangat (dipakai untuk kepentingan bersama) 
+  
+  karisma personalized / manipulatif (dipakai untuk kepentingan diri sendiri)
+
+  jangan di lakukan:
+  1. Mikir "gua orangnya baik, jadi cara gua pasti etis". Yang dites tindakannya, bukan citra diri.
+  2. Jadi takut pakai teknik apa pun karena khawatir manipulatif, lalu balik dingin dan kaku.
+  3. jangan jadikan alasan overthinking di obrolan ringan sehari-hari. Nyapa dan nanya kabar gak butuh audit etis.
+
+  Aturan Emas: Pakai cara yang lu berani ceritain terang-terangan ke orang yang kena cara itu.
+
+  Terapin: Sebelum minta sesuatu, sebut dulu hal yang mungkin bikin dia nolak
+
+
 
