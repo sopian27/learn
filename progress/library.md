@@ -256,3 +256,7 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | code-review | 5.2 | Lesson 5.2 - Review Migrasi Database (Flyway), Transaction Boundary & Locking.md | 2026-11-28 | Dibuat |
 | code-review | 5.3 | Lesson 5.3 - API & Contract Review (REST Convention, OpenAPI Accuracy & Backward Compatibility).md | 2026-11-28 | Dibuat |
 | code-review | 5.4 | Lesson 5.4 - Distributed System Concerns (Idempotency, Retry, Timeout & Kafka Consumer Pitfalls).md | 2026-11-28 | Dibuat |
+| code-review | 6.1 | Lesson 6.1 - Cara Mereview Design Doc atau RFC.md | 2026-11-28 | Dibuat |
+| code-review | 6.2 | Lesson 6.2 - Menilai Trade-off Arsitektur.md | 2026-11-28 | Dibuat |
+| code-review | 6.3 | Lesson 6.3 - Cross-Service dan Cross-Team Impact Review.md | 2026-11-28 | Dibuat |
+| code-review | 6.4 | Lesson 6.4 - Technical Debt vs Kecepatan Delivery.md | 2026-11-28 | Dibuat |
