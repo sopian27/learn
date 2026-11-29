@@ -48,7 +48,7 @@ def provider(monkeypatch: pytest.MonkeyPatch) -> FakeProvider:
 def movie(tmp_path: Path) -> Path:
     path = tmp_path / "movie.srt"
     blocks = [
-        f"{number}\n00:00:0{number},000 --> 00:00:0{number},500\nrahasia {number}\n"
+        f"{number}\n00:00:0{number},000 --> 00:00:0{number},500\nrahasia {number}.\n"
         for number in range(1, 4)
     ]
     path.write_text("\n".join(blocks), encoding="utf-8")
@@ -68,10 +68,11 @@ def test_translates_file(provider: FakeProvider, movie: Path) -> None:
     result = run(movie)
     assert result.exit_code == 0, result.output
     translated = parse(output_of(movie))
-    assert translated.texts == ["ID rahasia 1", "ID rahasia 2", "ID rahasia 3"]
+    assert translated.texts == ["ID rahasia 1.", "ID rahasia 2.", "ID rahasia 3."]
     assert translated.timings == parse(movie).timings
     assert provider.closed
     assert provider.settings is not None and provider.settings.batch_size == 10
+    assert provider.settings.context_size == 0
     # Zero retry kali ini, dan sleep asli tidak pernah dipanggil.
     assert len(provider.calls) == 1
 

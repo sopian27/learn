@@ -12,6 +12,7 @@ Aplikasi ini tidak mempercayai model:
 
 - Model hanya menerima nomor dan teks cue, tidak pernah timing.
 - Tag (`<i>`, `{\an8}`) diganti placeholder `⟦0⟧` sebelum dikirim, lalu dikembalikan.
+- Kalimat yang terpotong ke beberapa cue digabung (maksimal 4) sebelum dikirim, lalu hasilnya dibagi lagi sebanding panjang cue sumber.
 - Setiap jawaban divalidasi. Yang tidak lolos dicoba ulang, lalu batch dibelah.
 - Output ditulis sekaligus di akhir. Run yang gagal tidak meninggalkan file.
 
@@ -30,8 +31,10 @@ CLI -> Validator (cek akhir) -> Writer -> movie.id.srt
 |---|---|
 | `parser.py` | baca file, tolak blok rusak (pysubs2 membuangnya diam-diam) |
 | `tags.py` | sembunyikan dan kembalikan tag format |
+| `sentences.py` | gabung potongan kalimat, bagi lagi hasilnya |
 | `translator.py` | batch, konteks, retry, split |
 | `provider.py` | `LLMProvider` (Protocol) dan adapter Ollama |
+| `pronouns.py` | ubah "saya" jadi "aku" dan "Anda" jadi "kamu" |
 | `validator.py` | aturan atas jawaban model dan cek akhir |
 | `writer.py` | render dan tulis atomik |
 | `config.py`, `cli.py`, `errors.py`, `models.py` | konfigurasi, perakitan, error, tipe `Cue` |
@@ -63,7 +66,7 @@ Hasilnya `movie.id.srt` di folder yang sama. File sumber tidak diubah.
 | `--endpoint` | `SUBTRANS_ENDPOINT` | `http://localhost:11434` | http/https, tanpa user:password |
 | `--temperature` | `SUBTRANS_TEMPERATURE` | 0.2 | 0..2 |
 | `--batch-size` | `SUBTRANS_BATCH_SIZE` | 10 | 1..100 |
-| `--context-size` | `SUBTRANS_CONTEXT_SIZE` | 5 | 0..50 |
+| `--context-size` | `SUBTRANS_CONTEXT_SIZE` | 0 | 0..50 |
 | `--timeout` | `SUBTRANS_TIMEOUT` | 120 detik | lebih dari 0 |
 | `--target` | - | `id` | hanya `id` |
 | `--force` | - | mati | timpa output |
@@ -106,6 +109,7 @@ Test tidak memakai jaringan: provider diuji dengan `httpx.MockTransport`, transl
 
 - Hanya `.srt` UTF-8 (dengan atau tanpa BOM), maksimal 5 MB, satu file per run.
 - Satu cue yang terus gagal membatalkan seluruh run. Belum ada resume.
+- Pembagian terjemahan ke cue memakai panjang teks, jadi potongannya bisa tidak pas dengan ucapan. Cue bertag, lirik, dan dialog `-` tidak digabung.
 - Validasi hanya struktural. Terjemahan yang salah arti, atau masih bahasa sumber, tidak terdeteksi.
 - Nomor cue diberi ulang 1..n, akhir baris mengikuti OS, BOM dibuang.
 - Koordinat posisi (`X1:..`) tidak dipertahankan.

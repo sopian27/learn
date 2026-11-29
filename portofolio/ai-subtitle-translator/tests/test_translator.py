@@ -51,17 +51,17 @@ def make(
 
 
 def texts(count: int) -> list[str]:
-    return [f"cue {number}" for number in range(1, count + 1)]
+    return [f"Cue {number}" for number in range(1, count + 1)]
 
 
 def test_context_window() -> None:
     provider = FakeProvider()
     translator, _ = make(provider)
     result = translator.translate(texts(45))
-    assert result == [f"id:cue {number}" for number in range(1, 46)]
+    assert result == [f"id:Cue {number}" for number in range(1, 46)]
     assert provider.sizes == [20, 20, 5]
     assert provider.calls[0][1] == []
-    assert provider.calls[1][1] == [f"cue {number}" for number in range(16, 21)]
+    assert provider.calls[1][1] == [f"Cue {number}" for number in range(16, 21)]
     assert translator.stats.batches == 3
 
     provider = FakeProvider()
@@ -71,8 +71,8 @@ def test_context_window() -> None:
 
 def test_context_skips_empty_and_tags() -> None:
     provider = FakeProvider()
-    make(provider, batch_size=1, context_size=2)[0].translate(["<i>a</i>", "", "b", "c"])
-    assert provider.calls[-1][1] == ["a", "b"]
+    make(provider, batch_size=1, context_size=2)[0].translate(["<i>A</i>", "", "B", "C"])
+    assert provider.calls[-1][1] == ["A", "B"]
 
 
 @pytest.mark.parametrize(
@@ -86,7 +86,7 @@ def test_batch_sizes(count: int, size: int, sizes: list[int]) -> None:
 
 def test_succeeds_on_fourth_attempt() -> None:
     translator, sleeps = make(FakeProvider(failing(3)))
-    assert translator.translate(texts(2)) == ["id:cue 1", "id:cue 2"]
+    assert translator.translate(texts(2)) == ["id:Cue 1", "id:Cue 2"]
     assert sleeps == [1, 2, 4]
     assert (translator.stats.retries, translator.stats.splits) == (3, 0)
 
@@ -100,7 +100,7 @@ def too_big(cues: list[Cue], call: int) -> dict[int, str]:
 def test_split_after_four_failures() -> None:
     provider = FakeProvider(too_big)
     translator, _ = make(provider, batch_size=4)
-    assert translator.translate(texts(4)) == [f"id:cue {number}" for number in range(1, 5)]
+    assert translator.translate(texts(4)) == [f"id:Cue {number}" for number in range(1, 5)]
     assert provider.sizes == [4, 4, 4, 4, 2, 2]
     assert translator.stats.splits == 1
 
@@ -138,7 +138,7 @@ def test_invalid_answer_is_retried() -> None:
         return {1: "satu"} if call == 1 else echo(cues, call)
 
     provider = FakeProvider(behaviour)
-    assert make(provider)[0].translate(texts(2)) == ["id:cue 1", "id:cue 2"]
+    assert make(provider)[0].translate(texts(2)) == ["id:Cue 1", "id:Cue 2"]
     assert len(provider.calls) == 2
 
 
@@ -148,7 +148,7 @@ def test_invalid_response_from_provider_splits() -> None:
             raise InvalidResponseError("rusak")
         return echo(cues, call)
 
-    assert make(FakeProvider(behaviour))[0].translate(texts(2)) == ["id:cue 1", "id:cue 2"]
+    assert make(FakeProvider(behaviour))[0].translate(texts(2)) == ["id:Cue 1", "id:Cue 2"]
 
 
 def test_tags_and_empty_cues() -> None:
@@ -177,7 +177,27 @@ def test_log_has_no_dialog(caplog: pytest.LogCaptureFixture) -> None:
     # Level logger paket bisa tertinggal WARNING dari test CLI yang jalan lebih dulu.
     caplog.set_level("INFO", logger="subtitle_translator")
     translator, _ = make(FakeProvider(too_big), batch_size=4)
-    translator.translate(["rahasia"] * 4)
+    translator.translate(["rahasia."] * 4)
     assert "batch.retry" in caplog.text
     assert "batch.split" in caplog.text
     assert "rahasia" not in caplog.text
+
+
+def test_sentence_fragments_sent_as_one_unit() -> None:
+    def behaviour(batch: list[Cue], call: int) -> dict[int, str]:
+        return {cue.id: "satu dua tiga empat" if cue.id == 1 else "Lima." for cue in batch}
+
+    provider = FakeProvider(behaviour)
+    progress: list[int] = []
+    result = make(provider)[0].translate(["so we go", "to the beach.", "Bye."], progress.append)
+    assert provider.calls[0][0] == [
+        Cue(id=1, text="so we go to the beach."),
+        Cue(id=3, text="Bye."),
+    ]
+    assert result == ["satu dua", "tiga empat", "Lima."]
+    assert sum(progress) == 3
+
+
+def test_formal_pronouns_made_informal() -> None:
+    provider = FakeProvider(lambda batch, call: {cue.id: "Anda tahu saya." for cue in batch})
+    assert make(provider)[0].translate(["You know me."]) == ["Kamu tahu aku."]

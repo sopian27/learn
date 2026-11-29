@@ -17,6 +17,20 @@ def validate_batch(sent: list[Cue], answer: dict[int, str]) -> None:
         if rule:
             # Tanpa teks dialog: pesan ini masuk log.
             raise InvalidResponseError(f"cue {cue.id}: {rule}")
+    # Model kadang mengulang satu jawaban untuk seluruh batch. Balasan pendek
+    # ("Yes." / "Yeah.") boleh sama, jadi hanya kalimat >= 3 kata yang dihitung.
+    # shortcut: perlu 3 kalimat berbeda, jadi batch hasil split berisi <= 2 cue selalu lolos.
+    repeated: dict[str, set[str]] = {}
+    for cue in sent:
+        if len(strip_placeholders(cue.text).split()) >= 3:
+            repeated.setdefault(strip_placeholders(answer[cue.id]).strip(), set()).add(cue.text)
+    if any(len(sources) >= 3 for sources in repeated.values()):
+        raise InvalidResponseError("terjemahan sama untuk kalimat yang berbeda")
+    # Tanda tanya yang pindah menandakan teks bergeser ke cue tetangga.
+    # shortcut: butuh 2 cue berbeda, jadi satu cue tidak pernah menggagalkan run;
+    # pergeseran antar kalimat berita tidak terdeteksi.
+    if sum(_is_question(cue.text) != _is_question(answer[cue.id]) for cue in sent) >= 2:
+        raise InvalidResponseError("tanda tanya berpindah cue")
 
 
 def _broken_rule(source: str, text: str) -> str | None:
@@ -39,6 +53,10 @@ def _broken_rule(source: str, text: str) -> str | None:
     if _controls(text) - _controls(source):
         return "control character"
     return None
+
+
+def _is_question(text: str) -> bool:
+    return strip_placeholders(text).rstrip(" \n\"'”’)]♪").endswith("?")
 
 
 def _blank_lines(text: str) -> int:

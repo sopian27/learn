@@ -63,7 +63,7 @@ def test_password_never_in_error(endpoint: str) -> None:
 def test_defaults() -> None:
     settings = Settings(model="m")
     assert settings.endpoint == "http://localhost:11434"
-    assert (settings.temperature, settings.batch_size, settings.context_size) == (0.2, 10, 5)
+    assert (settings.temperature, settings.batch_size, settings.context_size) == (0.2, 10, 0)
     assert (settings.timeout, settings.target) == (120, "id")
 
 

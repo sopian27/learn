@@ -15,7 +15,7 @@ class Settings(BaseModel):
     model: str
     temperature: float = Field(0.2, ge=0, le=2)
     batch_size: int = Field(10, ge=1, le=100)
-    context_size: int = Field(5, ge=0, le=50)
+    context_size: int = Field(0, ge=0, le=50)
     timeout: float = Field(120, gt=0)
     target: Literal["id"] = "id"
 

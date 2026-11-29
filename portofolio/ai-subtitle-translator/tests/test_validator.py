@@ -64,6 +64,44 @@ def test_faithful_answer_keeps_source_oddities(source: str) -> None:
     validate_batch([Cue(id=1, text=source)], {1: source})
 
 
+def test_same_answer_for_different_sentences_rejected() -> None:
+    sent = [Cue(id=n, text=f"This is line {n}") for n in (1, 2, 3)]
+    with pytest.raises(InvalidResponseError, match="sama"):
+        validate_batch(sent, {1: "Anna?", 2: "Anna?", 3: "Anna?"})
+
+
+@pytest.mark.parametrize(
+    "sources",
+    [
+        ["Yes.", "Yeah.", "Yep."],  # balasan pendek wajar jadi sama
+        ["I do not know.", "I do not know.", "I do not know."],
+        ["I do not know.", "I really don't know."],
+    ],
+)
+def test_legit_repeats_accepted(sources: list[str]) -> None:
+    sent = [Cue(id=n, text=text) for n, text in enumerate(sources)]
+    validate_batch(sent, {cue.id: "Sama." for cue in sent})
+
+
+def test_moved_question_marks_rejected() -> None:
+    sent = [Cue(id=1, text="Did you see"), Cue(id=2, text="the other one?")]
+    with pytest.raises(InvalidResponseError, match="tanda tanya"):
+        validate_batch(sent, {1: "Kamu lihat yang lain?", 2: "yang satunya"})
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        {1: "Kamu lihat", 2: "yang satunya?"},
+        {1: "Kamu lihat?", 2: "yang satunya?"},  # satu beda saja masih diterima
+        {1: "Kamu lihat", 2: '"yang satunya?"'},
+    ],
+)
+def test_question_marks_accepted(answer: dict[int, str]) -> None:
+    sent = [Cue(id=1, text="Did you see"), Cue(id=2, text="⟦0⟧the other one?⟦1⟧")]
+    validate_batch(sent, {1: answer[1], 2: f"⟦0⟧{answer[2]}⟦1⟧"})
+
+
 def test_placeholders_without_text_rejected() -> None:
     with pytest.raises(InvalidResponseError, match="teks kosong"):
         validate_batch(SENT, {**GOOD, 1: "⟦0⟧ ⟦1⟧"})

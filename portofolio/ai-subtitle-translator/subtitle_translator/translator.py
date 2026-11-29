@@ -12,7 +12,9 @@ from subtitle_translator.errors import (
     UnavailableError,
 )
 from subtitle_translator.models import Cue
+from subtitle_translator.pronouns import informal
 from subtitle_translator.provider import LLMProvider
+from subtitle_translator.sentences import group, join, split
 from subtitle_translator.tags import protect, restore, strip_placeholders
 from subtitle_translator.validator import validate_batch
 
@@ -54,13 +56,22 @@ class Translator:
         ]
         on_progress(len(texts) - len(cues))
 
+        # Satu unit = satu kalimat (bisa beberapa cue), memakai id cue pertamanya.
+        groups = {members[0].id: members for members in group(cues)}
+        units = [join(members) for members in groups.values()]
+
+        def on_done(done: list[Cue]) -> None:
+            on_progress(sum(len(groups[unit.id]) for unit in done))
+
         result = list(texts)
-        for start in range(0, len(cues), self._batch_size):
+        for start in range(0, len(units), self._batch_size):
             self.stats.batches += 1
-            batch = cues[start : start + self._batch_size]
-            answer = self._batch(batch, protected, on_progress)
+            batch = units[start : start + self._batch_size]
+            answer = self._batch(batch, protected, on_done)
             for number, text in answer.items():
-                result[number - 1] = restore(text, protected[number - 1][1])
+                members = groups[number]
+                for cue, part in zip(members, split(informal(text), members), strict=True):
+                    result[cue.id - 1] = restore(part, protected[cue.id - 1][1])
         return result
 
     def _context(self, protected: list[tuple[str, list[str]]], first_id: int) -> list[str]:
@@ -73,7 +84,7 @@ class Translator:
         self,
         cues: list[Cue],
         protected: list[tuple[str, list[str]]],
-        on_progress: Callable[[int], None],
+        on_done: Callable[[list[Cue]], None],
     ) -> dict[int, str]:
         context = self._context(protected, cues[0].id)
         span = f"{cues[0].id}-{cues[-1].id}"
@@ -100,13 +111,13 @@ class Translator:
                     ) from error
                 break
             else:
-                on_progress(len(cues))
+                on_done(cues)
                 return answer
 
         self.stats.splits += 1
         logger.info("batch.split cues=%s", span)
         middle = len(cues) // 2
         return {
-            **self._batch(cues[:middle], protected, on_progress),
-            **self._batch(cues[middle:], protected, on_progress),
+            **self._batch(cues[:middle], protected, on_done),
+            **self._batch(cues[middle:], protected, on_done),
         }
