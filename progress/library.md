@@ -269,3 +269,4 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | warm-charisma | 3.2 | Lesson 3.2 - Pertanyaan Retoris dan Rule of Three.md | 2026-11-29 | Dibuat |
 | warm-charisma | 3.3 | Lesson 3.3 - Keyakinan Moral dan Sentimen Kelompok.md | 2026-11-29 | Dibuat |
 | warm-charisma | 3.4 | Lesson 3.4 - Tujuan Tinggi dan Keyakinan Tercapai.md | 2026-11-29 | Dibuat |
+| code-review | 7.1 | Lesson 7.1 - Severity Labeling (Blocking vs Nit vs Suggestion) dan Conventional Comments.md | 2026-11-29 | Dibuat |
