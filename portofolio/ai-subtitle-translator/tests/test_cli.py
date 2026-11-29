@@ -164,3 +164,14 @@ def test_verbose_log_has_no_dialog(
     assert "run.done" in caplog.text
     assert "rahasia" not in caplog.text
     assert "rahasia" not in result.output
+
+
+@pytest.mark.parametrize("dialog", ["a\tb", "a\x0bb", "a\n \nb"])
+def test_source_oddities_do_not_fail_run(
+    provider: FakeProvider, tmp_path: Path, dialog: str
+) -> None:
+    path = tmp_path / "movie.srt"
+    path.write_text(f"1\n00:00:01,000 --> 00:00:02,000\n{dialog}\n", encoding="utf-8")
+    result = run(path)
+    assert result.exit_code == 0, result.output
+    assert parse(output_of(path)).texts == [f"ID {parse(path).texts[0]}"]

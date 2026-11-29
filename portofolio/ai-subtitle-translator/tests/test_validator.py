@@ -57,3 +57,13 @@ def test_final_match() -> None:
 def test_final_mismatch(output: list[tuple[int, int]]) -> None:
     with pytest.raises(InvalidResponseError):
         validate_final([(1, 2), (3, 4)], output)
+
+
+@pytest.mark.parametrize("source", ["a\tb", "a\x0bb", "a\x85b", "a\n \nb"])
+def test_faithful_answer_keeps_source_oddities(source: str) -> None:
+    validate_batch([Cue(id=1, text=source)], {1: source})
+
+
+def test_placeholders_without_text_rejected() -> None:
+    with pytest.raises(InvalidResponseError, match="teks kosong"):
+        validate_batch(SENT, {**GOOD, 1: "⟦0⟧ ⟦1⟧"})

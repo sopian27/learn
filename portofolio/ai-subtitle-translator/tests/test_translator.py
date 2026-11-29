@@ -174,7 +174,8 @@ def test_progress_totals_once() -> None:
 
 
 def test_log_has_no_dialog(caplog: pytest.LogCaptureFixture) -> None:
-    caplog.set_level("INFO")
+    # Level logger paket bisa tertinggal WARNING dari test CLI yang jalan lebih dulu.
+    caplog.set_level("INFO", logger="subtitle_translator")
     translator, _ = make(FakeProvider(too_big), batch_size=4)
     translator.translate(["rahasia"] * 4)
     assert "batch.retry" in caplog.text
