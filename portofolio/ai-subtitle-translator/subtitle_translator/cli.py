@@ -52,7 +52,7 @@ def translate(
         str, typer.Option(envvar="SUBTRANS_ENDPOINT", help="URL Ollama")
     ] = "http://localhost:11434",
     temperature: Annotated[float, typer.Option(envvar="SUBTRANS_TEMPERATURE", help="0..2")] = 0.2,
-    batch_size: Annotated[int, typer.Option(envvar="SUBTRANS_BATCH_SIZE", help="1..100")] = 20,
+    batch_size: Annotated[int, typer.Option(envvar="SUBTRANS_BATCH_SIZE", help="1..100")] = 10,
     context_size: Annotated[int, typer.Option(envvar="SUBTRANS_CONTEXT_SIZE", help="0..50")] = 5,
     timeout: Annotated[float, typer.Option(envvar="SUBTRANS_TIMEOUT", help="Detik")] = 120,
     target: Annotated[str, typer.Option(help="Bahasa tujuan, hanya 'id'")] = "id",

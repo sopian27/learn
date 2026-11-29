@@ -2,7 +2,7 @@
 
 CLI untuk menerjemahkan subtitle `.srt` ke Bahasa Indonesia dengan model lokal lewat [Ollama](https://ollama.com).
 
-> **Status:** test otomatis lulus dengan provider tiruan. Aplikasi **belum pernah diuji terhadap Ollama asli**, jadi format request `/api/chat`, kecukupan `num_ctx`, dan mutu terjemahan belum terbukti.
+> **Status:** test otomatis lulus dengan provider tiruan, dan satu smoke test 25 cue terhadap Ollama asli lulus. Belum diuji dengan file film penuh. Lihat [Hasil uji nyata](#hasil-uji-nyata).
 
 ## Masalah dan solusi
 
@@ -52,7 +52,7 @@ pip install -e ".[dev]"
 
 ```powershell
 python main.py translate movie.srt --model <model>
-python main.py translate movie.srt --model <model> --batch-size 10 --force --verbose
+python main.py translate movie.srt --model <model> --batch-size 5 --force --verbose
 ```
 
 Hasilnya `movie.id.srt` di folder yang sama. File sumber tidak diubah.
@@ -62,7 +62,7 @@ Hasilnya `movie.id.srt` di folder yang sama. File sumber tidak diubah.
 | `--model` | `SUBTRANS_MODEL` | wajib | tidak kosong |
 | `--endpoint` | `SUBTRANS_ENDPOINT` | `http://localhost:11434` | http/https, tanpa user:password |
 | `--temperature` | `SUBTRANS_TEMPERATURE` | 0.2 | 0..2 |
-| `--batch-size` | `SUBTRANS_BATCH_SIZE` | 20 | 1..100 |
+| `--batch-size` | `SUBTRANS_BATCH_SIZE` | 10 | 1..100 |
 | `--context-size` | `SUBTRANS_CONTEXT_SIZE` | 5 | 0..50 |
 | `--timeout` | `SUBTRANS_TIMEOUT` | 120 detik | lebih dari 0 |
 | `--target` | - | `id` | hanya `id` |
@@ -85,6 +85,22 @@ pytest
 ```
 
 Test tidak memakai jaringan: provider diuji dengan `httpx.MockTransport`, translator dengan provider tiruan.
+
+## Hasil uji nyata
+
+29 November 2026. Ollama 0.40.19, model `gemma3:4b`, CPU saja (i5-1235U, RAM 16 GB). Input 25 cue dengan `{\an8}`, `<i>`, `<b>`, `♪`, dan cue dua baris. Masing-masing dijalankan satu kali.
+
+| `--batch-size` | Durasi | Retry | Split | Hasil |
+|---|---|---|---|---|
+| 20 | 390 detik | 3 | 1 | exit 0, 25 cue, timing sama |
+| 10 (default) | 109 detik | 0 | 0 | exit 0, 25 cue, timing sama |
+
+- Di batch 20, model membuang placeholder di awal cue 1 dan 2. Validator menolak jawabannya, lalu batch dibelah sampai lolos.
+- Karena itu default `--batch-size` adalah 10. Model lain mungkin sanggup batch lebih besar.
+- Format request `/api/chat`, termasuk JSON schema di `format`, diterima.
+- `num_ctx` 8192 cukup: batch 20 memakai sekitar 520 token prompt dan 400 token jawaban. Dialog yang lebih panjang dan batch yang lebih besar belum diukur.
+- Perkiraan kasar dari angka batch 10: 1.000 cue butuh sekitar 70 menit di mesin ini.
+- Mutu terjemahan (pemeriksaan sepintas, belum dinilai pembaca): bisa dipahami, tetapi perlu disunting. Contoh salah: "THREE YEARS EARLIER" menjadi "TIGA TAHUN KEMUDIAN" (artinya terbalik). Validator hanya memeriksa struktur, jadi kesalahan arti seperti ini lolos.
 
 ## Batasan v1
 

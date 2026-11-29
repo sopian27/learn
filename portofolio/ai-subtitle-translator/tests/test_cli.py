@@ -71,6 +71,7 @@ def test_translates_file(provider: FakeProvider, movie: Path) -> None:
     assert translated.texts == ["ID rahasia 1", "ID rahasia 2", "ID rahasia 3"]
     assert translated.timings == parse(movie).timings
     assert provider.closed
+    assert provider.settings is not None and provider.settings.batch_size == 10
     # Zero retry kali ini, dan sleep asli tidak pernah dipanggil.
     assert len(provider.calls) == 1
 
