@@ -270,3 +270,6 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | warm-charisma | 3.3 | Lesson 3.3 - Keyakinan Moral dan Sentimen Kelompok.md | 2026-11-29 | Dibuat |
 | warm-charisma | 3.4 | Lesson 3.4 - Tujuan Tinggi dan Keyakinan Tercapai.md | 2026-11-29 | Dibuat |
 | code-review | 7.1 | Lesson 7.1 - Severity Labeling (Blocking vs Nit vs Suggestion) dan Conventional Comments.md | 2026-11-29 | Dibuat |
+| code-review | 7.2 | Lesson 7.2 - Menulis Feedback yang Mendidik, Bukan Menghakimi.md | 2026-11-29 | Dibuat |
+| code-review | 7.3 | Lesson 7.3 - Menangani Disagreement dan Pushback Secara Diplomatis.md | 2026-11-29 | Dibuat |
+| code-review | 7.4 | Lesson 7.4 - Mereview Junior vs Senior vs Peer Secara Berbeda.md | 2026-11-29 | Dibuat |
