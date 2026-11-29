@@ -277,3 +277,7 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | code-review | 8.2 | Lesson 8.2 - Static Analysis sebagai First Line of Defense.md | 2026-11-29 | Dibuat |
 | code-review | 8.3 | Lesson 8.3 - CI Quality Gate dan Review SLA.md | 2026-11-29 | Dibuat |
 | code-review | 8.4 | Lesson 8.4 - Metrik Review.md | 2026-11-29 | Dibuat |
+| code-review | 9.1 | Lesson 9.1 - Mentoring Engineer Lain Lewat Proses Review.md | 2026-11-29 | Dibuat |
+| code-review | 9.2 | Lesson 9.2 - Menjalankan Review Calibration Session.md | 2026-11-29 | Dibuat |
+| code-review | 9.3 | Lesson 9.3 - Mendorong Engineering Standards di Seluruh Organisasi.md | 2026-11-29 | Dibuat |
+| code-review | 9.4 | Lesson 9.4 - Studi Kasus Budaya Review di Google, Microsoft, Stripe, Netflix.md | 2026-11-29 | Dibuat |
