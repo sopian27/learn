@@ -265,3 +265,7 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | warm-charisma | 2.2 | Lesson 2.2 - Membuka Interaksi dengan Approachability.md | 2026-11-28 | Dibuat |
 | warm-charisma | 2.3 | Lesson 2.3 - Warmth dalam Kata-kata.md | 2026-11-28 | Dibuat |
 | warm-charisma | 2.4 | Lesson 2.4 - Kalibrasi Warmth ke Konteks.md | 2026-11-28 | Dibuat |
+| warm-charisma | 3.1 | Lesson 3.1 - Metafora, Simile, Analogi, dan Kontras.md | 2026-11-28 | Dibuat |
+| warm-charisma | 3.2 | Lesson 3.2 - Pertanyaan Retoris dan Rule of Three.md | 2026-11-29 | Dibuat |
+| warm-charisma | 3.3 | Lesson 3.3 - Keyakinan Moral dan Sentimen Kelompok.md | 2026-11-29 | Dibuat |
+| warm-charisma | 3.4 | Lesson 3.4 - Tujuan Tinggi dan Keyakinan Tercapai.md | 2026-11-29 | Dibuat |
