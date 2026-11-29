@@ -273,3 +273,7 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | code-review | 7.2 | Lesson 7.2 - Menulis Feedback yang Mendidik, Bukan Menghakimi.md | 2026-11-29 | Dibuat |
 | code-review | 7.3 | Lesson 7.3 - Menangani Disagreement dan Pushback Secara Diplomatis.md | 2026-11-29 | Dibuat |
 | code-review | 7.4 | Lesson 7.4 - Mereview Junior vs Senior vs Peer Secara Berbeda.md | 2026-11-29 | Dibuat |
+| code-review | 8.1 | Lesson 8.1 - Disiplin Ukuran dan Scope PR.md | 2026-11-29 | Dibuat |
+| code-review | 8.2 | Lesson 8.2 - Static Analysis sebagai First Line of Defense.md | 2026-11-29 | Dibuat |
+| code-review | 8.3 | Lesson 8.3 - CI Quality Gate dan Review SLA.md | 2026-11-29 | Dibuat |
+| code-review | 8.4 | Lesson 8.4 - Metrik Review.md | 2026-11-29 | Dibuat |
