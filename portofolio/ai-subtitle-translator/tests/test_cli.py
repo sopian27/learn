@@ -132,6 +132,19 @@ def test_bad_input(provider: FakeProvider, tmp_path: Path, name: str) -> None:
     assert "Traceback" not in result.output
 
 
+def test_failed_cue_is_reported(provider: FakeProvider, movie: Path) -> None:
+    def translate(cues: list[Cue], context: list[str]) -> dict[int, str]:
+        # Teks kosong ditolak validator, jadi cue 2 tidak pernah lolos.
+        return {cue.id: "" if cue.id == 2 else f"ID {cue.text}" for cue in cues}
+
+    provider.translate = translate  # type: ignore[method-assign]
+    result = run(movie)
+    assert result.exit_code == 0, result.output
+    assert "1 cue tidak diterjemahkan" in result.output
+    assert "dipertahankan): 2" in result.output
+    assert parse(output_of(movie)).texts == ["ID rahasia 1.", "rahasia 2.", "ID rahasia 3."]
+
+
 @pytest.mark.parametrize("error", [UnavailableError("mati"), FatalError("model tidak ada")])
 def test_provider_errors(provider: FakeProvider, movie: Path, error: Exception) -> None:
     provider.error = error

@@ -105,12 +105,19 @@ def _run(source: Path, settings: Settings, force: bool) -> None:
     validate_final(document.timings, parse_text(content).timings)
     write(target, content, force)
     logger.info(
-        "run.done source=%s cues=%d batches=%d retries=%d splits=%d seconds=%.1f",
+        "run.done source=%s cues=%d batches=%d retries=%d splits=%d failed=%d seconds=%.1f",
         source,
         len(texts),
         translator.stats.batches,
         translator.stats.retries,
         translator.stats.splits,
+        len(translator.stats.failed),
         time.monotonic() - started,
     )
+    if failed := translator.stats.failed:
+        typer.echo(
+            f"Peringatan: {len(failed)} cue tidak diterjemahkan (teks asli dipertahankan): "
+            f"{', '.join(map(str, failed))}",
+            err=True,
+        )
     typer.echo(f"Selesai: {target}", err=True)

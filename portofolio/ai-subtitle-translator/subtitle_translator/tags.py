@@ -4,6 +4,7 @@ import re
 
 TAG = re.compile(r"<[^<>]*>|\{[^{}]*\}")
 PLACEHOLDER = re.compile(r"⟦(\d+)⟧")
+EDGES = re.compile(r"((?:\s*⟦\d+⟧)*\s*)(.*?)(\s*(?:⟦\d+⟧\s*)*)", re.DOTALL)
 
 
 def protect(text: str) -> tuple[str, list[str]]:
@@ -14,6 +15,12 @@ def protect(text: str) -> tuple[str, list[str]]:
         return f"⟦{len(tags) - 1}⟧"
 
     return TAG.sub(replace, text), tags
+
+
+def peel(text: str) -> tuple[str, str, str]:
+    """Pisahkan placeholder di tepi: model kecil sering merusak tag pembungkus."""
+    head, body, tail = EDGES.fullmatch(text).groups()
+    return head, body, tail
 
 
 def restore(text: str, tags: list[str]) -> str:

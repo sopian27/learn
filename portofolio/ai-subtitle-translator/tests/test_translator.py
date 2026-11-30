@@ -105,13 +105,42 @@ def test_split_after_four_failures() -> None:
     assert translator.stats.splits == 1
 
 
-def test_single_cue_failure_names_cue() -> None:
+def rejecting(bad: int, error: type[TranslatorError] = InvalidResponseError) -> Behaviour:
     def behaviour(cues: list[Cue], call: int) -> dict[int, str]:
-        if any(cue.id == 3 for cue in cues):
-            raise RetryableError("gagal")
+        if any(cue.id == bad for cue in cues):
+            raise error("gagal")
         return echo(cues, call)
 
-    translator, _ = make(FakeProvider(behaviour), batch_size=4)
+    return behaviour
+
+
+def test_rejected_cue_keeps_source_text() -> None:
+    translator, _ = make(FakeProvider(rejecting(3)), batch_size=4)
+    progress: list[int] = []
+    source = ["Cue 1", "Cue 2", "<i>Cue 3</i>", "Cue 4"]
+    result = translator.translate(source, progress.append)
+    assert result == ["id:Cue 1", "id:Cue 2", "<i>Cue 3</i>", "id:Cue 4"]
+    assert translator.stats.failed == [3]
+    assert sum(progress) == 4
+
+
+def test_rejected_sentence_reports_every_member() -> None:
+    translator, _ = make(FakeProvider(rejecting(1)))
+    result = translator.translate(["so we go", "to the beach.", "Bye."])
+    assert result == ["so we go", "to the beach.", "id:Bye."]
+    assert translator.stats.failed == [1, 2]
+
+
+def test_every_cue_rejected_aborts() -> None:
+    def behaviour(cues: list[Cue], call: int) -> dict[int, str]:
+        raise InvalidResponseError("rusak")
+
+    with pytest.raises(TranslationFailedError, match="cue 2.*rusak"):
+        make(FakeProvider(behaviour))[0].translate(texts(2))
+
+
+def test_single_cue_timeout_still_aborts() -> None:
+    translator, _ = make(FakeProvider(rejecting(3, RetryableError)), batch_size=4)
     with pytest.raises(TranslationFailedError, match="cue 3"):
         translator.translate(texts(4))
 
@@ -154,9 +183,24 @@ def test_invalid_response_from_provider_splits() -> None:
 def test_tags_and_empty_cues() -> None:
     provider = FakeProvider()
     result = make(provider)[0].translate(["<i>Hi</i>", "", "<i></i>"])
-    assert result == ["id:<i>Hi</i>", "", "<i></i>"]
+    assert result == ["<i>id:Hi</i>", "", "<i></i>"]
     assert provider.sizes == [1]
-    assert provider.calls[0][0] == [Cue(id=1, text="⟦0⟧Hi⟦1⟧")]
+    assert provider.calls[0][0] == [Cue(id=1, text="Hi")]
+
+
+@pytest.mark.parametrize(
+    "source,sent,expected",
+    [
+        ("<i>thrives.</i>", "thrives.", "<i>id:thrives.</i>"),
+        ("{\\an8}<i>Top\nline</i>", "Top\nline", "{\\an8}<i>id:Top\nline</i>"),
+        ("<i>Hello</i> world", "Hello⟦1⟧ world", "<i>id:Hello</i> world"),
+        ("Say <b>no</b> now", "Say ⟦0⟧no⟦1⟧ now", "id:Say <b>no</b> now"),
+    ],
+)
+def test_edge_tags_never_reach_model(source: str, sent: str, expected: str) -> None:
+    provider = FakeProvider()
+    assert make(provider)[0].translate([source]) == [expected]
+    assert provider.calls[0][0] == [Cue(id=1, text=sent)]
 
 
 def test_nothing_to_translate() -> None:
