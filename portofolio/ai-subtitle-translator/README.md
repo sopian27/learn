@@ -11,9 +11,9 @@ Menerjemahkan subtitle dengan LLM terlihat mudah: tempel file, minta terjemahkan
 Aplikasi ini tidak mempercayai model:
 
 - Model hanya menerima nomor dan teks cue, tidak pernah timing.
-- Tag (`<i>`, `{\an8}`) diganti placeholder `⟦0⟧` sebelum dikirim, lalu dikembalikan.
+- Tag (`<i>`, `{\an8}`) diganti placeholder `⟦0⟧` sebelum dikirim, lalu dikembalikan. Tag di awal dan akhir kalimat tidak dikirim sama sekali.
 - Kalimat yang terpotong ke beberapa cue digabung (maksimal 4) sebelum dikirim, lalu hasilnya dibagi lagi sebanding panjang cue sumber.
-- Setiap jawaban divalidasi. Yang tidak lolos dicoba ulang, lalu batch dibelah.
+- Setiap jawaban divalidasi. Yang tidak lolos dicoba ulang, lalu batch dibelah. Cue yang tetap ditolak sendirian dibiarkan berisi teks asli dan nomornya dilaporkan di akhir.
 - Output ditulis sekaligus di akhir. Run yang gagal tidak meninggalkan file.
 
 ## Alur
@@ -76,7 +76,7 @@ Opsi mengalahkan environment variable. Endpoint selain komputer sendiri memuncul
 
 | Exit code | Arti |
 |---|---|
-| 0 | sukses |
+| 0 | file ditulis; cue yang gagal diterjemahkan, kalau ada, disebut di peringatan |
 | 1 | error yang dikenal (file, Ollama, jawaban model) |
 | 2 | pemakaian atau konfigurasi salah |
 | 130 | dibatalkan (Ctrl+C) |
@@ -108,7 +108,7 @@ Test tidak memakai jaringan: provider diuji dengan `httpx.MockTransport`, transl
 ## Batasan v1
 
 - Hanya `.srt` UTF-8 (dengan atau tanpa BOM), maksimal 5 MB, satu file per run.
-- Satu cue yang terus gagal membatalkan seluruh run. Belum ada resume.
+- Cue yang jawabannya terus ditolak tetap berbahasa sumber. Run dibatalkan kalau semua cue ditolak, atau Ollama mati atau timeout. Belum ada resume.
 - Pembagian terjemahan ke cue memakai panjang teks, jadi potongannya bisa tidak pas dengan ucapan. Cue bertag, lirik, dan dialog `-` tidak digabung.
 - Validasi hanya struktural. Terjemahan yang salah arti, atau masih bahasa sumber, tidak terdeteksi.
 - Nomor cue diberi ulang 1..n, akhir baris mengikuti OS, BOM dibuang.

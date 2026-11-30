@@ -281,3 +281,8 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | code-review | 9.2 | Lesson 9.2 - Menjalankan Review Calibration Session.md | 2026-11-29 | Dibuat |
 | code-review | 9.3 | Lesson 9.3 - Mendorong Engineering Standards di Seluruh Organisasi.md | 2026-11-29 | Dibuat |
 | code-review | 9.4 | Lesson 9.4 - Studi Kasus Budaya Review di Google, Microsoft, Stripe, Netflix.md | 2026-11-29 | Dibuat |
+| system-design | 1.1 | Lesson 1.1 - Architecture vs Design, Reversible vs Irreversible Decisions.md | 2026-11-29 | Dibuat |
+| system-design | 1.2 | Lesson 1.2 - Architecture Characteristics (-ilities).md | 2026-11-30 | Dibuat |
+| system-design | 1.3 | Lesson 1.3 - Trade-off Analysis.md | 2026-11-30 | Dibuat |
+| system-design | 1.4 | Lesson 1.4 - Architecture Decision Record (ADR).md | 2026-11-30 | Dibuat |
+| system-design | 1.5 | Lesson 1.5 - C4 Model - Context, Container, Component, Code.md | 2026-11-30 | Dibuat |
