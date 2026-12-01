@@ -153,7 +153,7 @@ Total: 1528 judul (situs menampilkan 1528)
 147. Cosmos — Carl Sagan
 148. Hard-Boiled Wonderland — Haruki Murakami
 149. The Intelligent Investor — Benjamin Graham
-150. Benjamin Franklin: An American Life — Walter Isaacson
+150. Benjamin Franklin: An American Life — Walter Isaacson//
 151. Benjamin Franklin — Walter Isaacson
 152. Open — Andre Agassi
 153. Think Again — Adam Grant
