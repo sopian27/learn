@@ -188,6 +188,19 @@ Status: Draft — menunggu approval, belum dimulai
 
 ---
 
+## Module 10 — Tolle: The Power of Now dan A New Earth (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 10.1 Pikiran, identifikasi, dan hadir di saat ini
+* [ ] 10.2 Ego dan "pain-body" menurut Tolle
+* [ ] 10.3 Dibaca kritis: klaim metafisik, dibandingkan dengan tawadhu dan muhasabah
+
+Mini Project: Catatan tujuh hari pemicu ego, tiap entri dengan satu jeda sadar.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 9 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 9 — tidak ada proyek terpisah tambahan, konsisten dengan `domains/lowering-the-ego/DOMAIN.md` bagian "Project Tiers".

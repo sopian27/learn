@@ -193,6 +193,19 @@ Status: Not started
 
 ---
 
+## Module 8 — Why We Sleep (Matthew Walker): Tidur dan Otak (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 8.1 Ritme sirkadian dan tekanan tidur
+* [ ] 8.2 Tidur, memori, dan emosi
+* [ ] 8.3 Kritik atas angka dan klaim yang dilebihkan
+
+Mini Project: Catatan tidur dua minggu dengan satu intervensi.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 7 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 7 — tidak ada proyek terpisah tambahan di luar modul, mengikuti pola 3 course non-software lain di repo ini (`memory-mastery`, `learning-science`, `critical-thinking`).

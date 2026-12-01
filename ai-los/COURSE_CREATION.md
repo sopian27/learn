@@ -1,5 +1,7 @@
 Saat user membuat course baru
 
+Cek `courses/` dulu; ikuti aturan duplikat di CLAUDE.md "Course Creation Discipline"
+
 Lakukan research
 
 Cari referensi

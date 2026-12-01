@@ -290,6 +290,32 @@ Status: Not started
 
 ---
 
+## Module 15 — The Body Keeps the Score (van der Kolk): Trauma dan Tubuh (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 15.1 Respons stres dan memori traumatik
+* [ ] 15.2 Pendekatan pemulihan yang dibahas buku
+* [ ] 15.3 Kritik ilmiah atas beberapa klaim; kapan ke profesional
+
+Mini Project: Peta sinyal tubuh pribadi. Bukan terapi; tidak menggali ingatan traumatik sendirian.
+
+Status: Not started
+
+---
+
+## Module 16 — Can't Hurt Me (Goggins): Ketangguhan Ekstrem (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 16.1 Accountability mirror dan cookie jar
+* [ ] 16.2 Aturan 40% sebagai heuristik, bukan fisiologi
+* [ ] 16.3 Risiko cedera dan glorifikasi menyiksa diri
+
+Mini Project: Satu tantangan terukur dengan batas aman tertulis.
+
+Status: Not started
+
+---
+
 # Resources
 
 Lihat `domains/emotional-resilience/DOMAIN.md` bagian "Trusted Sources / Research Priority" untuk daftar lengkap dan urutan prioritas: Beck & Burns (CBT, distorsi kognitif), Ellis (REBT), Gross (Process Model of Emotion Regulation), Downey (Rejection Sensitivity), Kip Williams (Ostracism/Cyberball), Linehan (DBT), Lee Ross (Fundamental Attribution Error), Worthington (REACH forgiveness model), Bonanno (Resilience & Coping Flexibility), Gilovich & Savitsky (Liking Gap), Rosenberg (Nonviolent Communication), Epictetus (dichotomy of control), Nolen-Hoeksema (Response Styles Theory/rumination), Watkins (Rumination-Focused CBT), Epley & Schroeder (misprediction percakapan dengan orang asing), Heimberg & Barlow (graduated exposure untuk kecemasan sosial), Abbey (misperception of romantic interest), Nickerson (confirmation bias), Ross/Greene/House (false consensus effect) — plus attachment (Hazan & Shaver) dan boundaries (Tawwab) dirujuk dari `domains/relationships/DOMAIN.md`.

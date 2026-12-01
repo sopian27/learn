@@ -177,6 +177,19 @@ Status: Not Started
 
 ---
 
+## Module 10 — Astrophysics for People in a Hurry (Tyson) dan Cosmos (Sagan) (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 10.1 Dari big bang ke unsur
+* [ ] 10.2 Sejarah metode ilmiah ala Sagan
+* [ ] 10.3 Pale blue dot, dan bagian Cosmos yang sudah usang
+
+Mini Project: Tiga klaim Cosmos (1980) dicek dengan pengetahuan terbaru.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Dua artefak wajib, disimpan ke `portofolio/`:

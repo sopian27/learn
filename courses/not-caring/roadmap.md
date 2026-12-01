@@ -309,6 +309,27 @@ Status: Not started
 
 ---
 
+## Module 16 — Gagasan "The Subtle Art" yang Belum Dibahas (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion")
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 dengan meleburkan draft course buku *The Subtle Art of Not Giving a F\*ck* (Mark Manson, 2016). Hanya materi yang belum dibahas di course ini yang dibawa. Isi belum diverifikasi ke teks asli buku.
+
+Lessons:
+
+* [ ] 16.1 Mengejar perasaan positif bisa berbalik; kebahagiaan datang dari memecahkan masalah (bab 1–2)
+* [ ] 16.2 Rasa istimewa dalam dua bentuk: merasa paling hebat dan merasa paling malang (bab 3)
+* [ ] 16.3 Memilih penderitaan yang sepadan, serta nilai baik vs nilai buruk dan ukuran keberhasilannya (bab 4)
+* [ ] 16.4 Tanggung jawab berbeda dari kesalahan, dan batas klaim "selalu memilih" pada keadaan struktural dan kesehatan mental (bab 5)
+* [ ] 16.5 Meragukan keyakinan sendiri (bab 6)
+* [ ] 16.6 Kegagalan sebagai jalan maju; bertindak dulu, motivasi menyusul (bab 7)
+* [ ] 16.7 Kesadaran akan kematian sebagai penyaring prioritas (bab 9)
+* [ ] 16.8 Uji kritis buku: mana pengalaman pribadi penulis, mana yang didukung riset
+
+Sumber: [Wikipedia](https://en.wikipedia.org/wiki/The_Subtle_Art_of_Not_Giving_a_F*ck) untuk judul bab. Bab 8 (menolak dan batasan) sudah tercakup di Module 6.
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
 # Enterprise Project
 
 Description: Belum berlaku untuk course non-teknis ini — capstone-nya adalah Portfolio Project Module 8, bukan enterprise/technical project.

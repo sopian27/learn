@@ -195,6 +195,20 @@ Status: Not started
 
 ---
 
+## Module 11 — Outliers: Kesempatan, Latihan, dan Warisan (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 11.1 Accumulated advantage: efek bulan lahir dan kesempatan langka
+* [ ] 11.2 Aturan 10.000 jam vs bukti deliberate practice (Ericsson; meta-analisis Macnamara 2014)
+* [ ] 11.3 Warisan budaya dan batas cerita anekdot
+
+Mini Project: Peta keberuntungan dan latihan dalam satu skill yang kamu punya.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 10 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 10 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/learning-science/DOMAIN.md` bagian "Project Tiers" ("Capstone / Portfolio Project — akhir course").

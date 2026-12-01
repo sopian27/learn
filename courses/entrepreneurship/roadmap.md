@@ -397,6 +397,54 @@ Status: Draft — menunggu approval, belum dimulai
 
 ---
 
+## Module 21 — The Lean Startup: Validated Learning, Innovation Accounting & Pivot (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion" di bawah)
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 atas permintaan course "The Lean Startup" (Eric Ries). MVP, validasi, dan metrik dasar sudah ada di Module 4, 6, dan 11, jadi tidak diulang.
+
+Description: Mesin belajar yang menghubungkan MVP dengan keputusan lanjut atau pivot.
+
+Lessons:
+
+* [ ] 21.1 Build-Measure-Learn dan validated learning — mulai dari asumsi leap-of-faith (value dan growth hypothesis), rencanakan loop dari belakang
+* [ ] 21.2 Innovation accounting — baseline, tuning, keputusan; vanity vs actionable metric, cohort, split test (rujuk silang `business-knowledge` Module 3-4)
+* [ ] 21.3 Pivot atau persevere — jenis pivot, jadwal rapat keputusan, bias sunk cost
+* [ ] 21.4 Small batches dan engines of growth (sticky, viral, paid) — kaitan dengan continuous delivery yang sudah dikenal engineer
+* [ ] 21.5 Five Whys dan batas Lean Startup — kapan tidak cocok (regulasi, biaya iterasi mahal, pasar yang butuh produk matang)
+
+Mini Project: Satu lembar innovation accounting untuk model terpilih: asumsi, metrik, ambang keputusan, tanggal tinjau.
+
+Referensi riset (diverifikasi ulang saat lesson ditulis): *The Lean Startup* — Eric Ries (2011).
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 22 — Zero to One (Thiel): Monopoli dan Rahasia (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 22.1 Dari 0 ke 1 lawan menyalin
+* [ ] 22.2 Monopoli kreatif, pasar kecil, power law
+* [ ] 22.3 Kritik: bias survivor dan dampak monopoli
+
+Mini Project: Uji satu ide: rahasia apa, pasar kecil mana lebih dulu.
+
+Status: Not started
+
+---
+
+## Module 23 — Rework (Fried & Heinemeier Hansson): Bisnis Kecil Tanpa Ritual (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 23.1 Mulai kecil, sengaja kurang fitur
+* [ ] 23.2 Rapat, rencana panjang, dan lembur
+* [ ] 23.3 Konteks: apa yang tidak berlaku untuk perusahaan lain
+
+Mini Project: Pangkas satu proyek sampai versi yang bisa dikirim minggu ini.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 13 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 13 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/entrepreneurship/DOMAIN.md` bagian "Project Tiers".

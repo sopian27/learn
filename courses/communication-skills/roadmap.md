@@ -177,6 +177,39 @@ Status: Not started
 
 ---
 
+## Module 10 — Prinsip Carnegie yang Belum Dibahas (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion")
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 dengan meleburkan draft course buku *How to Win Friends and Influence People* (Dale Carnegie, 1936). Hanya materi yang belum dibahas di course ini yang dibawa. Isi belum diverifikasi ke teks asli buku.
+
+Lessons:
+
+* [ ] 10.1 Teknik dasar: tidak mengkritik, mengecam, atau mengeluh; apresiasi tulus; membangkitkan keinginan orang lain
+* [ ] 10.2 Berbeda pendapat: hindari debat, jangan bilang "kamu salah", akui salah dengan cepat, mulai dengan ramah
+* [ ] 10.3 Membangun persetujuan: "ya" sejak awal, biarkan lawan bicara lebih banyak bicara, biarkan ide terasa milik mereka, lihat sudut pandang mereka
+* [ ] 10.4 Menggerakkan: simpati pada keinginan mereka, motif yang lebih luhur, dramatisasi ide, tantangan
+* [ ] 10.5 Memimpin, bagian 1: mulai dengan pujian, tunjukkan kesalahan secara tidak langsung, akui kesalahan sendiri dulu, bertanya alih-alih memerintah
+* [ ] 10.6 Memimpin, bagian 2: jaga muka orang, puji tiap kemajuan, beri reputasi, buat kesalahan mudah diperbaiki, buat mereka senang melakukannya
+* [ ] 10.7 Uji kritis: kapan prinsip gagal, komunikasi teks dan jarak jauh, perbedaan budaya (tulus vs manipulasi: rujuk `the-hidden-game` 4.3)
+
+Sumber: [ringkasan prinsip Carnegie, 1936](https://westegg.com/unmaintained/carnegie/win-friends.html). Prinsip "membuat orang menyukai Anda" sebagian besar sudah ada di Module 2–6.
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 11 — Quiet (Cain): Temperamen Introvert di Dunia yang Memuja Ekstrovert (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 11.1 Extrovert Ideal di sekolah dan kantor
+* [ ] 11.2 Riset temperamen, reaktivitas, dan batas generalisasinya
+* [ ] 11.3 Restorative niche dan bertindak di luar watak untuk hal yang penting
+
+Mini Project: Audit satu minggu: situasi yang menguras, yang memulihkan, dan satu perubahan.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 8 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 8 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/communication-skills/DOMAIN.md` bagian "Project Tiers".

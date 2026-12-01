@@ -183,6 +183,20 @@ Status: Not Started
 
 ---
 
+## Module 9 — Who Moved My Cheese: Merespons Perubahan Kerja (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 9.1 Empat karakter sebagai pola respons terhadap perubahan
+* [ ] 9.2 Membaca tanda "keju menipis" di karier sendiri
+* [ ] 9.3 Kritik: menyuruh karyawan menerima saja, padahal sebagian perubahan layak dipertanyakan
+
+Mini Project: Daftar tanda perubahan di peranmu dan satu langkah kecil, plus satu hal yang layak ditolak.
+
+Status: Not started
+
+---
+
 # Enterprise Project
 
 Description: **Career Reinvention Portfolio** — sistem karier lengkap (CV dual-version + LinkedIn live + portfolio live + Achievement Bank + Networking Log + Target Company List/Tracker) dengan bukti eksekusi tahap awal nyata, siap dipakai untuk pencarian full-time maupun freelance.

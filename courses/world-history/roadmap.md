@@ -211,6 +211,39 @@ Status: Not started
 
 ---
 
+## Module 12 — Sejarah Besar ala Sapiens: Gagasan yang Belum Dibahas (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion")
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 dengan meleburkan draft course buku *Sapiens* (Yuval Noah Harari). Hanya materi yang belum dibahas di course ini yang dibawa. Isi belum diverifikasi ke teks asli buku.
+
+Lessons:
+
+* [ ] 12.1 Revolusi Kognitif: spesies manusia lain, bahasa, gosip, dan fiksi bersama
+* [ ] 12.2 Kehidupan pemburu-peramu dan penyebaran sapiens, termasuk kepunahan megafauna
+* [ ] 12.3 Tatanan imajiner: mitos bersama, birokrasi, hierarki, dan klaim pertanian sebagai "penipuan terbesar"
+* [ ] 12.4 Penyatu umat manusia: uang sebagai sistem kepercayaan, imperium, agama universal, dan ideologi
+* [ ] 12.5 Revolusi Ilmiah: pengakuan ketidaktahuan, sains dan imperium, kapitalisme dan kredit
+* [ ] 12.6 Kebahagiaan, rekayasa genetika, dan masa depan sapiens (dipisahkan tegas sebagai spekulasi)
+* [ ] 12.7 Uji kritis: kritik akademik, antara lain C. R. Hallpike (2017)
+
+Sumber: [Wikipedia](https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind). Urutan bab belum diverifikasi ke daftar isi resmi. Migrasi Out of Africa, Neolitik, tulisan, dan Revolusi Industri sudah ada di Module 2 dan 6.
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 13 — Guns, Germs, and Steel (Diamond): Geografi dan Ketimpangan (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 13.1 Pertanyaan Yali: domestikasi dan sumbu benua
+* [ ] 13.2 Kuman, teknologi, dan negara
+* [ ] 13.3 Kritik: determinisme geografis dan peran pilihan manusia
+
+Mini Project: Uji tesis pada kasus Nusantara: yang dijelaskan dan yang tidak.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 11 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 11 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/world-history/DOMAIN.md` bagian "Project Tiers".

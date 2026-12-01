@@ -218,6 +218,43 @@ Status: Not started
 
 ---
 
+## Module 9 — Good to Great & Start with Why: Membaca Klaim Perusahaan Hebat (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion" di bawah)
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 atas permintaan course "Good to Great" (Jim Collins) dan "Start with Why" (Simon Sinek). Digabung di sini karena keduanya soal arah, orang, dan komunikasi pemimpin (Module 4-6). Level 5 Leadership sudah ada di `character-development` 1.2.
+
+Description: Dua kerangka populer dipelajari sekaligus diuji buktinya.
+
+Lessons:
+
+* [ ] 9.1 First Who, Then What dan Confront the Brutal Facts (Stockdale Paradox) — hubungkan dengan 5.1
+* [ ] 9.2 Hedgehog Concept, culture of discipline, technology sebagai akselerator, flywheel vs doom loop
+* [ ] 9.3 Start with Why — golden circle (Why, How, What), celery test, WHY yang kabur saat organisasi membesar
+* [ ] 9.4 Law of diffusion dan komunikasi yang menggerakkan; beda inspirasi dan manipulasi
+* [ ] 9.5 Audit bukti — halo effect dan survivorship bias (Rosenzweig), nasib Circuit City dan Fannie Mae, klaim biologi golden circle yang lemah
+
+Mini Project: One-page "Why + Hedgehog" untuk satu proyek nyata, dengan satu klaim dari tiap buku yang ditolak atau diubah beserta alasannya.
+
+Referensi riset (diverifikasi ulang saat lesson ditulis): *Good to Great* — Jim Collins (2001); *Start with Why* — Simon Sinek (2009); *The Halo Effect* — Phil Rosenzweig (2007).
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 10 — Steve Jobs (Isaacson, 2011): Membaca Biografi Pemimpin (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 10.1 Fokus, desain, dan integrasi produk
+* [ ] 10.2 Reality distortion field dan harga manusianya
+* [ ] 10.3 Kembali ke Apple 1997: keputusan yang bisa dipelajari
+* [ ] 10.4 Survivorship bias: apa yang tidak boleh ditiru
+
+Mini Project: Dua kolom: praktik yang bisa dipakai dan perilaku yang berhasil meski, bukan karena, itu.
+
+Status: Not started
+
+---
+
 # 30-Day New CEO Lab (paralel, bukan lesson baru)
 
 Setiap hari satu entri singkat di Decision & Delegation Log (format di `domains/executive-leadership/DOMAIN.md`). Disesuaikan ke skala pribadi.

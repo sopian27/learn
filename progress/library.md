@@ -286,3 +286,4 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 1.3 | Lesson 1.3 - Trade-off Analysis.md | 2026-11-30 | Dibuat |
 | system-design | 1.4 | Lesson 1.4 - Architecture Decision Record (ADR).md | 2026-11-30 | Dibuat |
 | system-design | 1.5 | Lesson 1.5 - C4 Model - Context, Container, Component, Code.md | 2026-11-30 | Dibuat |
+| system-design | 2.1 | Lesson 2.1 - Strategic vs Tactical Decisions.md | 2026-11-30 | Dibuat |

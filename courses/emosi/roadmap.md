@@ -322,6 +322,19 @@ Status: Not started
 
 ---
 
+## Module 17 — 101 Essays That Will Change the Way You Think (Wiest): Membaca Esai Swadaya (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 17.1 Tema utama: sabotase diri dan kecerdasan emosi
+* [ ] 17.2 Memisahkan wawasan dari klaim tanpa bukti
+* [ ] 17.3 Mengubah satu esai menjadi eksperimen
+
+Mini Project: Pilih tiga esai, uji satu selama seminggu.
+
+Status: Not started
+
+---
+
 # 30-Day Emotional Awareness Challenge
 
 Paralel dengan modul, bukan lesson baru. Setiap hari ±8 menit:

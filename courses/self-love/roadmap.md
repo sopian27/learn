@@ -162,6 +162,19 @@ Status: Not started
 
 ---
 
+## Module 9 — Brené Brown: The Gifts of Imperfection dan Daring Greatly (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 9.1 Rasa layak dan wholehearted living
+* [ ] 9.2 Shame, vulnerability, dan perisainya
+* [ ] 9.3 Status bukti: riset kualitatif, bukan resep universal
+
+Mini Project: Satu tindakan berani berisiko kecil dan refleksinya.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 8 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 8 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/self-love/DOMAIN.md` bagian "Project Tiers".

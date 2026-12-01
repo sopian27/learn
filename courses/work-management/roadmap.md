@@ -176,6 +176,32 @@ Status: Not started
 
 ---
 
+## Module 10 — Getting Things Done (David Allen) (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 10.1 Capture, clarify, organize, reflect, engage
+* [ ] 10.2 Next action dan daftar berdasarkan konteks
+* [ ] 10.3 Weekly review dan biaya perawatan sistem
+
+Mini Project: Jalankan satu siklus penuh dan satu weekly review.
+
+Status: Not started
+
+---
+
+## Module 11 — The 4-Hour Workweek (Ferriss): Dibaca Kritis (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 11.1 Definisi, eliminasi, otomasi, pembebasan
+* [ ] 11.2 80/20 dan batch email
+* [ ] 11.3 Klaim berlebihan dan asumsi hak istimewa
+
+Mini Project: Hapus atau otomatisasi satu pekerjaan berulang, ukur jam yang dihemat.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 9 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 9 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/work-management/DOMAIN.md` bagian "Project Tiers" ("Capstone / Portfolio Project — end of course").

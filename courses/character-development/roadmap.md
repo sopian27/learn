@@ -213,6 +213,43 @@ Status: In Progress — Approved 2026-09-12 (permintaan langsung user menyebut l
 
 ---
 
+## Module 11 — The Power of Habit: Keystone Habit, Organisasi & Tanggung Jawab (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion" di bawah)
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 atas permintaan course "The Power of Habit" (Charles Duhigg). Habit loop, habit stacking, dan identity-based habit sudah ada di 3.2 dan Module 7, jadi tidak diulang.
+
+Description: Bagian buku yang belum tersentuh: kebiasaan di tingkat organisasi dan masyarakat, serta batas tanggung jawab atas kebiasaan.
+
+Lessons:
+
+* [ ] 11.1 Golden rule of habit change — pertahankan cue dan reward, ganti routine; peran craving, keyakinan, dan kelompok
+* [ ] 11.2 Keystone habit dan small wins — kasus Alcoa; cara mencari keystone habit pribadi tanpa menganggap semua korelasi sebagai sebab
+* [ ] 11.3 Kebiasaan organisasi — rutinitas, gencatan senjata antar-bagian, dan krisis sebagai jendela perubahan (padanan di tim software: deploy, on-call, review)
+* [ ] 11.4 Kebiasaan sosial dan pemasaran — gerakan sosial (Montgomery), data kebiasaan pelanggan (Target), dan batas etisnya
+* [ ] 11.5 Tanggung jawab dan batas bukti — apakah kebiasaan menghapus tanggung jawab; "willpower sebagai otot" gagal direplikasi secara kuat (Hagger dkk., 2016)
+
+Mini Project: Pilih satu keystone habit, jalankan 14 hari, catat apa yang ikut berubah dan apa yang tidak.
+
+Referensi riset (diverifikasi ulang saat lesson ditulis): *The Power of Habit* — Charles Duhigg (2012); Hagger dkk. (2016) replikasi ego depletion.
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 12 — The 7 Habits of Highly Effective People: Character Ethic (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 12.1 Character ethic vs personality ethic; paradigma dan prinsip
+* [ ] 12.2 Private victory: proaktif, mulai dari tujuan akhir, dahulukan yang utama
+* [ ] 12.3 Public victory: menang-menang, pahami dulu, sinergi
+* [ ] 12.4 Sharpen the saw, emotional bank account, dan batas bukti klaim Covey
+
+Mini Project: Mission statement satu halaman dan satu minggu jadwal berbasis kuadran waktu.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 6 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 6 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/character-development/DOMAIN.md` bagian "Project Tiers".

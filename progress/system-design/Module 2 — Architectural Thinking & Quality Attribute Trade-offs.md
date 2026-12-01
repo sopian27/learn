@@ -1,6 +1,7 @@
 ﻿# Architectural Thinking & Quality Attribute Trade-offs
 
    # Strategic vs tactical decisions
+   
 
    # Fitness functions
 

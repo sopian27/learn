@@ -340,6 +340,19 @@ Status: Not started
 
 ---
 
+## Module 17 — David and Goliath (Gladwell): Kelemahan dan Keunggulan (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 17.1 Aturan main yang bisa ditolak
+* [ ] 17.2 Desirable difficulty dan relative deprivation
+* [ ] 17.3 Kritik: kisah pilihan dan generalisasi
+
+Mini Project: Petakan satu "kelemahan" sendiri: kapan menolong, kapan tidak.
+
+Status: Not started
+
+---
+
 # Resources
 
 Lihat `domains/courage-to-try/DOMAIN.md` bagian "Trusted Sources / Research Priority" untuk daftar lengkap dan urutan prioritas: Vygotsky (Zone of Proximal Development) + Yerkes-Dodson Law (comfort/learning/panic zone), Mowrer (Two-Factor Theory — siklus menghindar), Bandura (Self-Efficacy), Kahneman & Tversky (Prospect Theory), Schwartz (Paradox of Choice), Hewitt & Flett + Curran & Hill (Perfeksionisme), Elliot & Thrash + Conroy (Fear of Failure), Gollwitzer + Oettingen (Implementation Intentions/WOOP), Jacobson & Martell (Behavioral Activation), Barlow & Heimberg (Graduated Exposure), Duckworth (Grit) + Seligman (Learned Optimism), Dweck (Growth Mindset, cross-ref `character-development`), Deci & Ryan (Self-Determination Theory) + Kashdan & Silvia (Curiosity), Edmondson (Psychological Safety) + LePine & Van Dyne (Voice Behavior), Brown (Shame Resilience) + Alberti & Emmons/Rakos (Assertiveness), Dugas & Freeston (Intolerance of Uncertainty).

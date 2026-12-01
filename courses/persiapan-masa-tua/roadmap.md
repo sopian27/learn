@@ -208,6 +208,19 @@ Status: Not started
 
 ---
 
+## Module 7 — Being Mortal (Gawande): Tua, Sakit, dan Akhir Hayat (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 7.1 Kemandirian lawan keamanan
+* [ ] 7.2 Model perawatan lansia
+* [ ] 7.3 Percakapan sulit tentang prioritas akhir hidup
+
+Mini Project: Tulis preferensi sendiri dan bahan obrolan dengan orang tua.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 6. Capstone SATU dengan Module 6, tanpa proyek tambahan. Intermediate Project: **Five Questions Year 1** di Module 1 dijadikan baseline yang dibandingkan lagi di Module 6.

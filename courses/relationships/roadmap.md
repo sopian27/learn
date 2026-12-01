@@ -278,6 +278,19 @@ Status: Not started
 
 ---
 
+## Module 14 — The 5 Love Languages (Chapman): Kerangka dan Uji Bukti (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 14.1 Lima bahasa dan "tangki cinta"
+* [ ] 14.2 Bukti riset yang lemah: preferensi tidak harus cocok agar hubungan baik
+* [ ] 14.3 Memakai sebagai bahan percakapan, bukan label tetap
+
+Mini Project: Wawancara dua arah tentang bentuk perhatian yang terasa, lalu uji dua minggu.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 13 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 13 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/relationships/DOMAIN.md` bagian "Project Tiers".

@@ -279,6 +279,20 @@ Status: Not started
 
 ---
 
+## Module 14 — Studi Kasus Into Thin Air: Everest 1996 (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 14.1 Kronologi dan keputusan turnaround time
+* [ ] 14.2 Faktor: summit fever, kepadatan, hipoksia, ekspedisi komersial
+* [ ] 14.3 Membandingkan versi Krakauer dengan Boukreev (The Climb): saksi bisa berbeda
+
+Mini Project: Post-mortem tanpa menyalahkan: keputusan, informasi saat itu, pagar yang seharusnya ada.
+
+Status: Not started
+
+---
+
 # Resources
 
 Lihat `domains/mountaineering/DOMAIN.md` bagian "Trusted Sources / Research Priority" untuk daftar lengkap dan urutan prioritas: *Mountaineering: The Freedom of the Hills* (Mountaineers Books, 10th ed.) sebagai kerangka struktur utama, UIAA (standar keamanan peralatan & kode etik), IFMGA/AMGA (kerangka kompetensi guide bersertifikat), American Alpine Club — *Accidents in North American Climbing* (studi kasus insiden nyata), NOLS (wilderness leadership & expedition behavior), Wilderness Medical Society — *Clinical Practice Guidelines for Acute Altitude Illness* (2024 Update), Petzl Technical Resources & standar UIAA/CE (rope/anchor/belay), National Avalanche Center/avalanche.org, Leave No Trace Center for Outdoor Ethics, dan `courses/wilderness-survival/roadmap.md` (dirujuk untuk fundamental survival backcountry generik, tidak diulang di sini).

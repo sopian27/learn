@@ -234,6 +234,19 @@ Status: Not started
 
 ---
 
+## Module 10 — Talking to Strangers (Gladwell): Batas Membaca Orang Asing (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 10.1 Default to truth
+* [ ] 10.2 Ilusi transparansi
+* [ ] 10.3 Coupling, dan kritik atas pemakaian studi kasusnya
+
+Mini Project: Tinjau satu salah baca sendiri dengan tiga konsep itu.
+
+Status: Not started
+
+---
+
 # 30-Day People Reading Lab (paralel, bukan lesson baru)
 
 Setiap malam satu entri People-Reading Log (format di `domains/people-reading/DOMAIN.md`).

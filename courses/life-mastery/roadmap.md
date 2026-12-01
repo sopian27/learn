@@ -116,6 +116,9 @@ Lessons (module-level, bukan lesson-level):
 * [ ] 3.5 Think and Grow Rich — kasus fabrikasi terdokumentasi (David Nasaw) dipisahkan tegas dari teknik individual (goal visualization) yang punya bukti terpisah
 * [ ] 3.6 Purpose & makna — sintesis pribadi dari semua sumber di atas dengan label evidence eksplisit tiap klaim
 
+* [ ] 3.7 (tambahan 2026-12-01, menunggu approval) Think and Grow Rich, 13 prinsip — desire, faith, autosuggestion, specialized knowledge, imagination, organized planning, decision, persistence, master mind, transmutation, subconscious, brain, sixth sense; tiap prinsip diberi label bukti A-E
+* [ ] 3.8 (tambahan 2026-12-01, menunggu approval) Yang bisa dipakai — rencana terorganisir, kecepatan mengambil keputusan, kelompok master mind, enam "ghosts of fear"; dibandingkan dengan implementation intention (Gollwitzer)
+
 Mini Project: Jurnal WOOP/ACT terstruktur diterapkan ke satu tujuan nyata yang sedang dikejar learner minggu ini.
 
 Intermediate Project: Analisis kritis tertulis satu buku seed pilihan (mis. Think and Grow Rich ATAU The Four Agreements) — klasifikasikan setiap klaim utamanya A-E dengan justifikasi.

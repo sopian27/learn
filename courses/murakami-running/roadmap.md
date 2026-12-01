@@ -286,6 +286,19 @@ Status: Not Started
 
 ---
 
+## Module 14 — Born to Run (McDougall, 2009): Tarahumara dan Lari Jarak Jauh (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 14.1 Kisah Copper Canyon
+* [ ] 14.2 Hipotesis endurance running
+* [ ] 14.3 Klaim barefoot: bukti dan risiko cedera
+
+Mini Project: Lari santai terukur dengan catatan teknik, tanpa ganti sepatu mendadak.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Personal Long-Run Philosophy (5-10 prinsip) yang bersumber dari 30 hari praktik nyata dan Long-Run Journal, dinilai dengan Universal Review Rubric plus lima lensa domain (Primary-Source Fidelity, Experience-vs-Evidence, Safety, Anti-Cult, Cross-Reference Integrity).

@@ -196,6 +196,46 @@ Status: Not started
 
 ---
 
+## Module 11 — The Tipping Point: Bagaimana Sesuatu Menyebar (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 11.1 Law of the few: connector, maven, salesman
+* [ ] 11.2 Stickiness factor dan power of context
+* [ ] 11.3 Kritik: peran influencer (Watts) dan broken windows yang diperdebatkan
+
+Mini Project: Bedah satu konten yang menyebar; pisahkan yang bisa dijelaskan dan yang kebetulan.
+
+Status: Not started
+
+---
+
+## Module 12 — Steal Like an Artist (Kleon) dan Big Magic (Gilbert): Sikap terhadap Karya (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 12.1 Pengaruh, meniru untuk belajar, dan batas plagiat
+* [ ] 12.2 Rasa takut, izin diri, dan rasa ingin tahu
+* [ ] 12.3 Berkarya tanpa menggantungkan nafkah padanya
+
+Mini Project: Pohon pengaruh dan satu karya turunan yang jelas atribusinya.
+
+Status: Not started
+
+---
+
+## Module 13 — On Writing (Stephen King): Kerajinan Menulis (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 13.1 Memoar singkat sebagai bahan
+* [ ] 13.2 Kotak alat: kosakata, kalimat aktif, paragraf
+* [ ] 13.3 Draft pintu tertutup, revisi, pangkas 10%
+
+Mini Project: Revisi satu naskah sendiri sampai berkurang 10%.
+
+Status: Not started
+
+---
+
 # Enterprise Project
 
 Description: Tidak ada proyek terpisah tambahan di luar modul — Capstone Module 10 (Channel/Brand Faceless Lintas Platform) adalah proyek puncak course ini, konsisten dengan `domains/content-creation/DOMAIN.md` bagian "Project Tiers".

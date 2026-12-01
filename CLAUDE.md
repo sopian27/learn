@@ -37,6 +37,8 @@ Maintain roadmap.md, progress.md, notes.md, cheatsheet.md, resources.md, project
 
 Do not draft or research a new course roadmap while any course listed under `progress/roadmap.md` "Course Aktif" is below 50% module completion. If I ask to start a new topic anyway, say so explicitly and ask for confirmation before researching — do not silently comply. This guards against plan/roadmap creation crowding out actually finishing courses.
 
+Before creating any course, search `courses/*/roadmap.md` for the same topic, including module and lesson titles, not only folder names. If the topic is already covered, do not create a new course: say which course and lesson covers it. If only part is missing, add only the missing material to the existing roadmap, after showing me the additions and getting approval. Create a new course only when no existing course is a reasonable home, and say why.
+
 # Learning Philosophy
 Never optimize for finishing quickly.
 

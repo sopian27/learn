@@ -286,6 +286,19 @@ Status: Not started
 
 ---
 
+## Module 12 — Harari: Homo Deus dan 21 Lessons for the 21st Century (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 12.1 Dataisme dan agenda baru umat manusia
+* [ ] 12.2 Kerja, kebebasan, dan disinformasi
+* [ ] 12.3 Memisahkan ramalan, skenario, dan retorika
+
+Mini Project: Ambil tiga klaim, beri probabilitas dan tanda yang bisa dicek.
+
+Status: Not started
+
+---
+
 # 30-Day Challenge (paralel)
 
 Dijalankan paralel sepanjang course. Hari/minggu terlewat dicatat sebagai terlewat, bukan disembunyikan.

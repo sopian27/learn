@@ -244,6 +244,11 @@ Lessons:
 * [ ] 1.5.5 FOMO & herd mentality — social proof dan ikut-ikutan tren investasi/gaya hidup sebagai bias sosial (beda dari bias internal di 1.3/1.5.1: ini soal tekanan dari luar diri), kenapa keputusan finansial berbasis "orang lain juga begitu" jarang cocok dengan situasi pribadi
 * [ ] 1.5.6 Uang, harga diri, dan hubungan keluarga — status spending sebagai pembuktian nilai diri (dikontraskan dengan freedom dividend 1.5.4), plus kerangka membantu keluarga secara finansial tanpa mengorbankan rencana sendiri (batas dukungan, kapan bantuan jadi liability jangka panjang)
 
+* [ ] 1.5.7 (tambahan 2026-12-01, menunggu approval) Luck & risk dan "no one's crazy" — keberuntungan dalam hasil finansial, dan kenapa pengalaman hidup membentuk keputusan uang tiap orang
+* [ ] 1.5.8 (tambahan 2026-12-01, menunggu approval) "Never enough" dan getting vs staying wealthy — menentukan titik cukup, bertahan di pasar lebih penting daripada imbal hasil puncak
+* [ ] 1.5.9 (tambahan 2026-12-01, menunggu approval) Wealth is what you don't see dan bermain di permainan sendiri — kekayaan tak terlihat, horizon waktu orang lain bukan horizon kita
+* [ ] 1.5.10 (tambahan 2026-12-01, menunggu approval) Daya tarik pesimisme, cerita yang ingin dipercaya, dan "kamu akan berubah" — merancang rencana yang tahan terhadap kejutan
+
 Mini Project: Tulis refleksi 1 halaman yang mengaudit satu keputusan finansial masa lalu (baik atau buruk hasilnya) lewat lensa "reasonable vs rational" dan "room for error" — apakah keputusan itu didorong matematika murni atau daya tahan emosional, dan apa yang akan diubah dengan kerangka ini.
 
 Referensi riset: *The Psychology of Money* — Morgan Housel (2020), disilangkan ke sumber akademik domain ini (Bogleheads, CFP Board topic list) sesuai `domains/personal-finance/DOMAIN.md` bagian "Trusted Sources" — buku ini sumber sintesis/naratif, bukan riset primer, jadi setiap klaim di modul ini diperiksa tidak bertentangan dengan sumber 1-3 domain tersebut. Untuk 1.5.5-1.5.6 (ditambahkan 2026-09-19): Cialdini, Robert "Influence" (1984, rev. 2021) untuk social proof/herd mentality sebagai sumber akademik-perilaku yang durable; Dunn, Elizabeth & Norton, Michael "Happy Money" (2013) untuk hubungan uang-kebahagiaan-hubungan sosial — keduanya disilangkan ke prinsip freedom-dividend Housel (1.5.4) agar tidak bertentangan.
@@ -402,6 +407,36 @@ Intermediate Project: **My First Billion Plan** — dokumen pendamping Capstone 
 Referensi riset (diverifikasi ulang saat lesson ditulis, bukan diasumsikan benar dari catatan ini): Bogleheads Wiki (real vs nominal return, asset allocation, risk) dan CFP Board topic list untuk 6.5 dan 19.1; BPS/Bank Indonesia (data inflasi) dan OJK/LPS untuk asumsi Indonesia di 19.1 dan 19.6 sesuai `domains/personal-finance/DOMAIN.md` bagian "Trusted Sources" nomor 3; sumber SWR/FIRE yang sama dengan Module 15 (Bengen 1994, Trinity Study 1998) bila 19.5 menyentuh kesiapan menuju independence; buku populer tentang "first million" hanya sebagai sumber sintesis dan tidak dijadikan basis klaim angka apa pun tanpa silang ke sumber 1-3.
 
 Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 20 — Rich Dad Poor Dad: Gagasan yang Belum Dibahas dan Uji Kritis (Proposed Extension — menunggu approval, belum termasuk hitungan "Module Completion")
+
+**Catatan asal modul ini**: Ditambahkan 2026-12-01 dengan meleburkan draft course buku *Rich Dad Poor Dad* (Robert T. Kiyosaki, 1997). Hanya materi yang belum dibahas di course ini yang dibawa. Isi belum diverifikasi ke teks asli buku.
+
+Lessons:
+
+* [ ] 20.1 Pola takut dan serakah ("rat race"), serta hambatan memulai: takut, sinis, malas, kebiasaan buruk, sombong
+* [ ] 20.2 Karyawan vs badan usaha dari sisi pajak: klaim buku berkonteks Amerika, dicek ke aturan Indonesia
+* [ ] 20.3 Mengenali peluang, serta menilai risiko dan kemungkinan ruginya
+* [ ] 20.4 Uji kritis: tokoh "Rich Dad" tidak terbukti, kritik John T. Reed dan Rob Walker, saran mana yang dipakai dan dibuang
+
+Sumber: [Wikipedia](https://en.wikipedia.org/wiki/Rich_Dad_Poor_Dad) dan [John T. Reed](https://johntreed.com/Kiyosaki.html) (blog pribadi, opini). Aset vs liabilitas, arus kas, membangun aset, leverage, dan langkah awal sudah ada di Module 1, 2, 8, 13, 14, 18, 19.
+
+Status: Draft — menunggu approval, belum dimulai
+
+---
+
+## Module 21 — The Richest Man in Babylon (Clason): Aturan Dasar Uang (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 21.1 Bayar diri sendiri sepersepuluh
+* [ ] 21.2 Kendalikan belanja, lindungi modal
+* [ ] 21.3 Batas nasihat 1920-an untuk konteks sekarang, termasuk soal riba
+
+Mini Project: Otomatiskan satu pos tabungan dan catat tiga bulan.
+
+Status: Not started
 
 ---
 

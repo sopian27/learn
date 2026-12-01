@@ -178,6 +178,48 @@ Status: Not started
 
 ---
 
+## Module 10 — Thinking, Fast and Slow: Yang Belum Dibahas (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 10.1 WYSIATI, substitusi pertanyaan, dan regression to the mean
+* [ ] 10.2 Prospect theory: loss aversion, framing, reference point
+* [ ] 10.3 Experiencing self vs remembering self
+* [ ] 10.4 Bagian mana yang goyah: bab priming dan krisis replikasi
+
+Mini Project: Tulis ulang satu keputusan dengan dua framing dan catat bedanya.
+
+Status: Not started
+
+---
+
+## Module 11 — Freakonomics: Insentif & Sebab-Akibat (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+
+* [ ] 11.1 Insentif ekonomi, sosial, moral; kecurangan guru dan sumo
+* [ ] 11.2 Korelasi vs kausalitas dan natural experiment
+* [ ] 11.3 Klaim aborsi-kriminalitas dan kritiknya (Foote & Goetz): cara membaca temuan yang diperdebatkan
+
+Mini Project: Peta insentif satu aturan di kantor, termasuk cara orang mengakalinya.
+
+Status: Not started
+
+---
+
+## Module 12 — Factfulness (Rosling): Insting yang Menipu (Proposed Extension 2026-12-01 — menunggu approval)
+
+Lessons:
+* [ ] 12.1 Empat tingkat pendapatan
+* [ ] 12.2 Sepuluh insting
+* [ ] 12.3 Kritik: optimisme dan apa yang tidak terukur
+
+Mini Project: Kuis tebakan lalu cek sumber data resmi.
+
+Status: Not started
+
+---
+
 # Capstone Project
 
 Description: Lihat Module 9 di atas untuk rincian lengkap. Capstone course ini SATU dengan Capstone Project Module 9 — tidak ada proyek terpisah tambahan di luar modul, konsisten dengan `domains/critical-thinking/DOMAIN.md` bagian "Project Tiers".
