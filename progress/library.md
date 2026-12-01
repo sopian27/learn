@@ -287,3 +287,7 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 1.4 | Lesson 1.4 - Architecture Decision Record (ADR).md | 2026-11-30 | Dibuat |
 | system-design | 1.5 | Lesson 1.5 - C4 Model - Context, Container, Component, Code.md | 2026-11-30 | Dibuat |
 | system-design | 2.1 | Lesson 2.1 - Strategic vs Tactical Decisions.md | 2026-11-30 | Dibuat |
+| system-design | 2.2 | Lesson 2.2 - Fitness Functions.md | 2026-12-01 | Dibuat |
+| system-design | 2.3 | Lesson 2.3 - Studi Kasus Availability vs Consistency (Netflix, Amazon, Uber).md | 2026-12-01 | Dibuat |
+| system-design | 2.4 | Lesson 2.4 - Anti-pattern Arsitektur Umum.md | 2026-12-01 | Dibuat |
+| system-design | 2.5 | Lesson 2.5 - Mempresentasikan Keputusan Arsitektur.md | 2026-12-01 | Dibuat |
