@@ -291,3 +291,8 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 2.3 | Lesson 2.3 - Studi Kasus Availability vs Consistency (Netflix, Amazon, Uber).md | 2026-12-01 | Dibuat |
 | system-design | 2.4 | Lesson 2.4 - Anti-pattern Arsitektur Umum.md | 2026-12-01 | Dibuat |
 | system-design | 2.5 | Lesson 2.5 - Mempresentasikan Keputusan Arsitektur.md | 2026-12-01 | Dibuat |
+| system-design | 3.1 | Lesson 3.1 - Layered Architecture Klasik, Kekuatan dan Keterbatasannya.md | 2026-12-01 | Dibuat |
+| system-design | 3.2 | Lesson 3.2 - Dependency Inversion Principle di Level Arsitektur.md | 2026-12-02 | Dibuat |
+| system-design | 3.3 | Lesson 3.3 - Hexagonal Architecture (Ports & Adapters).md | 2026-12-02 | Dibuat |
+| system-design | 3.4 | Lesson 3.4 - Clean Architecture.md | 2026-12-02 | Dibuat |
+| system-design | 3.5 | Lesson 3.5 - Kapan Pola Ini Tidak Sepadan.md | 2026-12-02 | Dibuat |
