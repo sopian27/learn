@@ -37,7 +37,7 @@ LIMIT 10;
 | Buffers (hit + read) | 7.356 | 16 |
 | Execution Time | 28,134 ms | 0,307 ms |
 
-Satu kali eksekusi per kondisi. Before seluruhnya dari shared buffers, after masih membaca 3 blok dari luar buffer. Pada run sebelumnya dengan cache dingin (`read=2508`), before memakan 273 ms. Karena waktu bergantung pada cache, angka yang lebih stabil untuk dibandingkan adalah Buffers.
+Satu kali eksekusi per kondisi. Before seluruhnya dari shared buffers, after masih membaca 3 blok dari luar buffer. Karena waktu bergantung pada cache, angka yang lebih stabil untuk dibandingkan adalah Buffers.
 
 ## Diagnosis
 
