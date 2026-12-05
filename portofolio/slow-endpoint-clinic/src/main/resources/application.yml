@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/clinic
+    username: clinic
+    password: ${DB_PASSWORD:clinic} # local lab only
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # schema is owned by Flyway
+    properties:
+      hibernate.generate_statistics: true # query count per session, for N+1
+logging:
+  level:
+    org.hibernate.SQL: debug

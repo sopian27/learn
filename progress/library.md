@@ -297,3 +297,4 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 3.4 | Lesson 3.4 - Clean Architecture.md | 2026-12-02 | Dibuat |
 | system-design | 3.5 | Lesson 3.5 - Kapan Pola Ini Tidak Sepadan.md | 2026-12-02 | Dibuat |
 | system-design | 4.1 | Lesson 4.1 - Ubiquitous Language.md | 2026-12-02 | Dibuat |
+| system-design | 4.2 | Lesson 4.2 - Bounded Context.md | 2026-12-04 | Dibuat |
