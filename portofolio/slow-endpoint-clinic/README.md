@@ -26,6 +26,65 @@ ORDER BY o.created_at DESC
 LIMIT 10;
 ```
 
+### Pemakai query: `GET /users/{userId}/orders`
+
+Endpoint ini memanggil `findLatestByUserId` di [OrdersRepository.java](src/main/java/dev/clinic/repository/OrdersRepository.java). SQL di log Hibernate (`org.hibernate.SQL`), satu statement per request:
+
+```sql
+select o1_0.id,u1_0.name,o1_0.total,o1_0.created_at
+from orders o1_0
+join users u1_0 on o1_0.user_id=u1_0.id
+where o1_0.user_id=?
+order by o1_0.created_at desc
+fetch first 10 rows only
+```
+
+Plan di bawah diukur dari SQL tulisan tangan di atas. Join, filter, urutan, dan limit keduanya sama. SQL Hibernate sudah dicek lewat `PREPARE` dan `EXPLAIN (ANALYZE, BUFFERS)`, baik custom plan maupun generic plan: node-nya sama dengan plan after dan Buffers 16. Tanpa index, SQL Hibernate juga menghasilkan `Parallel Seq Scan` dan `Sort`.
+
+## Mengulang pengukuran
+
+Repo yang baru di-clone sudah punya index dari V3, jadi "before" harus dibuat dengan membuang index itu sementara. Lakukan hanya di database lab ini.
+
+Jalankan `docker compose up -d --wait`, lalu `mvn spring-boot:run` sampai aplikasi selesai start (Flyway membuat skema dan data). Setelah itu buka `psql`:
+
+```bash
+docker compose exec postgres psql -U clinic -d clinic
+```
+
+1. Buang index, perbarui statistik, lalu ukur **before**:
+
+```sql
+DROP INDEX idx_orders_user_created;
+ANALYZE orders;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT o.id, u.name AS user_name, o.total, o.created_at
+FROM orders o
+JOIN users u ON o.user_id = u.id
+WHERE o.user_id = 1
+ORDER BY o.created_at DESC
+LIMIT 10;
+```
+
+2. Buat index lagi dengan definisi yang sama seperti V3, lalu ukur **after**:
+
+```sql
+CREATE INDEX idx_orders_user_created ON orders (user_id, created_at DESC);
+ANALYZE orders;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT o.id, u.name AS user_name, o.total, o.created_at
+FROM orders o
+JOIN users u ON o.user_id = u.id
+WHERE o.user_id = 1
+ORDER BY o.created_at DESC
+LIMIT 10;
+```
+
+Jangan lewatkan langkah 2. Flyway sudah mencatat V3 sebagai terpasang, jadi restart aplikasi tidak membuat index itu lagi.
+
+Waktu dan pembagian `hit`/`read` bergantung pada cache dan mesin. Jalankan query beberapa kali, dan bandingkan bentuk plan serta total Buffers.
+
 ## Hasil
 
 | Metrik | Before | After |
@@ -127,11 +186,86 @@ Index sudah mengembalikan baris user tersebut dalam urutan `created_at DESC`, ja
 SELECT pg_size_pretty(pg_relation_size('idx_orders_user_created'));
 ```
 
-**Write:** insert 100.000 baris ke salinan `orders` (1 juta baris), median dari 5 kali:
+**Write:** insert 100.000 baris ke salinan `orders` (1 juta baris), dengan dan tanpa index.
 
-| Index pada salinan | Waktu |
-|---|---|
-| primary key saja | 258 ms |
-| primary key + `(user_id, created_at DESC)` | 856 ms |
+Cara mengulang: jalankan blok ini di `psql`. Semua pekerjaan terjadi di schema `bench_tmp`, tabel `orders` asli hanya dibaca. `DROP SCHEMA` di baris terakhir menghapus schema itu beserta isinya.
 
-Di pengukuran ini bulk insert jadi sekitar 3,3 kali lebih lama. Salinan dibuat tanpa foreign key, jadi rasio pada tabel asli kemungkinan lebih kecil. Insert satu baris per transaksi belum diukur.
+```sql
+CREATE SCHEMA bench_tmp;
+CREATE TABLE bench_tmp.pk_only (LIKE public.orders);
+CREATE TABLE bench_tmp.with_idx (LIKE public.orders);
+ALTER TABLE bench_tmp.pk_only ADD PRIMARY KEY (id);
+ALTER TABLE bench_tmp.with_idx ADD PRIMARY KEY (id);
+INSERT INTO bench_tmp.pk_only SELECT * FROM public.orders;
+INSERT INTO bench_tmp.with_idx SELECT * FROM public.orders;
+CREATE INDEX ON bench_tmp.with_idx (user_id, created_at DESC);
+CHECKPOINT;
+
+\timing on
+-- 5 putaran, bergantian: pk_only lalu with_idx
+INSERT INTO bench_tmp.pk_only SELECT id + 1000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.with_idx SELECT id + 1000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.pk_only SELECT id + 2000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.with_idx SELECT id + 2000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.pk_only SELECT id + 3000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.with_idx SELECT id + 3000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.pk_only SELECT id + 4000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.with_idx SELECT id + 4000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.pk_only SELECT id + 5000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+INSERT INTO bench_tmp.with_idx SELECT id + 5000000, user_id, total, category_id, created_at FROM public.orders WHERE id <= 100000;
+\timing off
+
+DROP SCHEMA bench_tmp CASCADE;
+```
+
+Ambil median dari 5 baris `Time:` untuk tiap tabel. `id` digeser per putaran supaya primary key tidak bentrok. Tiap tabel salinan bertambah 100.000 baris per putaran.
+
+Hasil blok di atas, dijalankan 3 kali:
+
+| Run | primary key saja (median) | primary key + `(user_id, created_at DESC)` (median) | Rasio |
+|---|---|---|---|
+| 1 | 226 ms | 638 ms | 2,8 |
+| 2 | 470 ms | 1193 ms | 2,5 |
+| 3 | 221 ms | 702 ms | 3,2 |
+
+Waktu absolut bisa berbeda dua kali lipat antar run. Yang konsisten: di pengukuran ini bulk insert dengan index butuh 2,5 sampai 3,2 kali lebih lama. Salinan dibuat tanpa foreign key, jadi rasio pada tabel asli kemungkinan lebih kecil. Insert satu baris per transaksi belum diukur.
+
+## N+1
+
+Dua endpoint mengembalikan 100 order terbaru dari semua user. Isi respons keduanya sama persis.
+
+`/listnplus1` sengaja dipertahankan sebagai pembanding untuk latihan ini, bukan untuk production. Pakai pola `/list`.
+
+| | `GET /listnplus1` | `GET /list` |
+|---|---|---|
+| Cara | ambil 100 order, lalu `usersRepository.findById` per order, dalam `@Transactional(readOnly = true)` | satu query JOIN dengan proyeksi DTO |
+| Statement SQL per request | 98 | 1 |
+| Waktu respons (median 5 request) | 210 ms | 126 ms |
+
+Waktu diukur dengan `curl` di mesin lokal setelah satu request pemanasan, dengan logging SQL `debug` aktif. Rentangnya 173 sampai 262 ms untuk `/listnplus1` dan 122 sampai 144 ms untuk `/list`.
+
+98 adalah 1 query order ditambah 97 query user, satu per user unik. Dalam satu transaksi, `findById` untuk user yang sudah dimuat dijawab dari persistence context tanpa SQL.
+
+Transaksi hanya menghilangkan query untuk user yang berulang, bukan N+1-nya: jumlah query tetap tumbuh mengikuti jumlah user unik.
+
+| Varian `listNplus1` | Statement | Median |
+|---|---|---|
+| tanpa `@Transactional` (tiap `findById` sesi sendiri) | 101 | 337 ms |
+| dengan `@Transactional(readOnly = true)` | 98 | 210 ms |
+
+Kedua varian diukur pada waktu berbeda, jadi selisih milidetiknya jangan dianggap seluruhnya akibat 3 query yang hilang.
+
+Mengulang: jalankan aplikasi, panggil tiap endpoint, lalu hitung baris `org.hibernate.SQL` di log untuk satu request.
+
+```bash
+curl -s -o /dev/null -w '%{time_total}\n' http://localhost:8080/listnplus1
+curl -s -o /dev/null -w '%{time_total}\n' http://localhost:8080/list
+```
+
+## Batasan
+
+Ini latihan query, bukan endpoint siap production. Yang diketahui dan belum diperbaiki:
+
+- **IDOR.** `GET /users/{userId}/orders` tidak punya autentikasi maupun cek kepemilikan. Siapa pun yang bisa mengakses aplikasi bisa membaca order user lain dengan mengganti `userId`.
+- **Urutan tidak pasti kalau `created_at` kembar.** Query hanya mengurutkan menurut `created_at`. Kalau dua order satu user punya nilai yang sama, urutan di antara keduanya, dan mana yang masuk 10 teratas, tidak dijamin. Data seed saat ini tidak punya pasangan kembar seperti itu, tetapi skema tidak mencegahnya. Perbaikannya `ORDER BY created_at DESC, id DESC`, dengan index yang mengikuti, lalu plan diukur ulang.
+- **Jam di API bergeser 7 jam.** Order `540001` bernilai `2026-11-30 12:09:58` di database, tetapi API mengembalikan `2026-11-30T05:09:58+00:00`. Kolomnya `timestamp` tanpa zona waktu dan dipetakan ke `java.sql.Timestamp`, sehingga nilainya ditafsirkan memakai zona waktu JVM (di mesin pengukuran UTC+7) lalu ditulis sebagai UTC. Besar pergeseran mengikuti zona waktu mesin yang menjalankan aplikasi.

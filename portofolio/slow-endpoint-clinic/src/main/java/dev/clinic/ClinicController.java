@@ -1,7 +1,5 @@
 package dev.clinic;
 
-import java.util.List;
-
 import org.springframework.http.ResponseEntity;
 
 import dev.clinic.dto.OrdersDTO;
@@ -23,6 +21,12 @@ public class ClinicController {
     @org.springframework.web.bind.annotation.GetMapping("/list")
     public ResponseEntity<java.util.List<OrdersDTO>> list() {
         java.util.List<OrdersDTO> orders = clinicService.list();
+        return ResponseEntity.ok(orders);
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/listnplus1")
+    public ResponseEntity<java.util.List<OrdersDTO>> listNplus1() {
+        java.util.List<OrdersDTO> orders = clinicService.listNplus1();
         return ResponseEntity.ok(orders);
     }
 
