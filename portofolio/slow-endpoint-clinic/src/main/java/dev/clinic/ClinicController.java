@@ -2,6 +2,7 @@ package dev.clinic;
 
 import org.springframework.http.ResponseEntity;
 
+import dev.clinic.dto.MonthlyCategoryReportDTO;
 import dev.clinic.dto.OrdersDTO;
 import dev.clinic.dto.ProductSalesDTO;
 
@@ -43,6 +44,11 @@ public class ClinicController {
         clinicService.getProductSalesByCategoryId(categoryId);
         
         return ResponseEntity.ok(productSales);
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/reports/monthly-by-category")
+    public ResponseEntity<java.util.List<MonthlyCategoryReportDTO>> monthlyByCategory() {
+        return ResponseEntity.ok(clinicService.monthlyCategoryReport());
     }
 
     @org.springframework.web.bind.annotation.GetMapping("/list/{categoryId}")

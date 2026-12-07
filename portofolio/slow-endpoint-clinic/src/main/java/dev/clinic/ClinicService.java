@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import dev.clinic.domain.Orders;
 import dev.clinic.domain.Users;
+import dev.clinic.dto.MonthlyCategoryReportDTO;
 import dev.clinic.dto.OrdersDTO;
 import dev.clinic.dto.ProductSalesDTO;
 import dev.clinic.repository.CategoriesRepository;
@@ -52,6 +53,13 @@ public class ClinicService {
 
     public List<ProductSalesDTO> getProductSalesByCategoryId(int categoryId) {
         return ordersRepository.getProductSales(categoryId, categoriesRepository.findSubtreeIds(categoryId));
+    }
+
+    public List<MonthlyCategoryReportDTO> monthlyCategoryReport() {
+        return ordersRepository.monthlyCategoryReport().stream()
+                .map(r -> new MonthlyCategoryReportDTO(r.getBulan(), r.getCategoryId(), r.getCategoryName(),
+                        r.getJumlahOrder(), r.getOmzet(), r.getTotalPerCategory(), r.getRankCategory()))
+                .toList();
     }
 
     public List<OrdersDTO> listByCategoryId(int categoryId) {

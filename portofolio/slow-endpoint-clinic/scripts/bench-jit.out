@@ -1,0 +1,44 @@
+SHOW jit=on jit_above_cost=100000
+RUN 0 jit=off
+ Settings: work_mem = '64MB', jit = 'off'
+ Execution Time: 648.226 ms
+RUN 1 jit=off
+ Settings: work_mem = '64MB', jit = 'off'
+ Execution Time: 883.237 ms
+RUN 2 jit=on
+ Settings: work_mem = '64MB'
+   Functions: 61
+   Timing: Generation 5.099 ms (Deform 1.888 ms), Inlining 198.124 ms, Optimization 390.754 ms, Emission 290.567 ms, Total 884.543 ms
+ Execution Time: 718.035 ms
+RUN 3 jit=off
+ Settings: work_mem = '64MB', jit = 'off'
+ Execution Time: 511.640 ms
+RUN 4 jit=on
+ Settings: work_mem = '64MB'
+   Functions: 61
+   Timing: Generation 3.607 ms (Deform 1.400 ms), Inlining 135.403 ms, Optimization 344.334 ms, Emission 282.661 ms, Total 766.004 ms
+ Execution Time: 662.206 ms
+RUN 5 jit=off
+ Settings: work_mem = '64MB', jit = 'off'
+ Execution Time: 608.574 ms
+RUN 6 jit=on
+ Settings: work_mem = '64MB'
+   Functions: 61
+   Timing: Generation 5.210 ms (Deform 2.009 ms), Inlining 122.846 ms, Optimization 379.011 ms, Emission 271.268 ms, Total 778.335 ms
+ Execution Time: 665.107 ms
+RUN 7 jit=off
+ Settings: work_mem = '64MB', jit = 'off'
+ Execution Time: 494.144 ms
+RUN 8 jit=on
+ Settings: work_mem = '64MB'
+   Functions: 61
+   Timing: Generation 4.017 ms (Deform 1.489 ms), Inlining 132.329 ms, Optimization 425.892 ms, Emission 293.720 ms, Total 855.958 ms
+ Execution Time: 787.719 ms
+RUN 9 jit=off
+ Settings: work_mem = '64MB', jit = 'off'
+ Execution Time: 612.156 ms
+RUN 10 jit=on
+ Settings: work_mem = '64MB'
+   Functions: 61
+   Timing: Generation 4.642 ms (Deform 1.661 ms), Inlining 157.779 ms, Optimization 586.196 ms, Emission 489.873 ms, Total 1238.490 ms
+ Execution Time: 1047.173 ms

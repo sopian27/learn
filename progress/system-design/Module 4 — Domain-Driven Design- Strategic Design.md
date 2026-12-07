@@ -28,6 +28,19 @@
 
    # Bounded Context
 
+   Bounded Context adalah batas tempat satu model dan bahasa konsisten; kata yang sama boleh beda arti di luar batas.
+
+   jangan di lakukan:
+   1. Membuat satu Customer "universal" yang harus memuaskan semua tim.
+   2. Memotong batas berdasarkan layer atau tabel (UserService, AddressService), bukan berdasarkan bahasa dan aturan.
+   3. Model terpisah, tapi dua context tetap baca-tulis tabel yang sama. Batasnya cuma di gambar.
+   
+   Tes Feynman: satu kata cukup punya satu arti di satu ruangan, bukan di seluruh gedung.
+
+   Aturan Emas: Sebelum debat definisi siapa yang benar, cek dulu apakah kalian lagi ada di konteks yang sama.
+
+   Terapin: waktu dua tim ribut soal arti "aktif", tanya "dipakai untuk memutuskan apa?" sebelum menambah kolom.
+
    # Context Mapping
 
    # Subdomain
