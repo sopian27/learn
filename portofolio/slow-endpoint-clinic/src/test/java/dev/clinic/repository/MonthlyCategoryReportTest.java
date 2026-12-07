@@ -89,6 +89,7 @@ class MonthlyCategoryReportTest {
         assertThat(rows).hasSize(5);
         assertThat(rows).extracting(MonthlyCategoryRow::getBulan).isSorted();
         assertThat(rows.subList(0, 3)).extracting(MonthlyCategoryRow::getRankCategory).containsExactly(1L, 1L, 3L);
+        assertThat(rows.subList(0, 3)).extracting(MonthlyCategoryRow::getCategoryName).containsExactly("A", "B", "C");
         assertThat(rows.subList(3, 5)).extracting(MonthlyCategoryRow::getRankCategory).containsExactly(1L, 2L);
     }
 

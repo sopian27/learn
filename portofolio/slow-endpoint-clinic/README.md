@@ -363,7 +363,7 @@ Run awal di sesi lain dengan `jit` aktif sangat lambat (Execution Time 1209 dan 
 
 #### Seri bergantian: `jit` off vs on
 
-Satu sesi psql, `work_mem = '64MB'`, query dari repo, disalin ke [scripts/bench-jit.sh](scripts/bench-jit.sh) yang mengulang seri ini, `EXPLAIN (ANALYZE, SETTINGS)`. Salinan itu saya bandingkan dengan `OrdersRepository.monthlyCategoryReport()` di working tree: sama setelah spasi dinormalkan. Perubahan itu belum di-commit, jadi cek ulang kalau repository berubah. Tie-breaker `, category_id` di `ORDER BY` ditambahkan setelah seri pertama dan tidak ada di query seri pertama; seri kedua (skrip) memakainya. Skrip mencetak `SHOW jit` dan `SHOW jit_above_cost` di baris pertama keluarannya (`on` dan 100000). Run 0 (off) adalah pemanasan dan tidak dihitung. Lalu off dan on bergantian, 5 run per sisi:
+Satu sesi psql, `work_mem = '64MB'`, query dari repo, disalin ke [scripts/bench-jit.sh](scripts/bench-jit.sh) yang mengulang seri ini, `EXPLAIN (ANALYZE, SETTINGS)`. Salinan itu saya bandingkan dengan `OrdersRepository.monthlyCategoryReport()` di working tree: sama setelah spasi dinormalkan. Diverifikasi pada commit d5436298. Tie-breaker `, category_id` di `ORDER BY` ditambahkan setelah seri pertama dan tidak ada di query seri pertama; seri kedua (skrip) memakainya. Skrip mencetak `SHOW jit` dan `SHOW jit_above_cost` di baris pertama keluarannya (`on` dan 100000). Run 0 (off) adalah pemanasan dan tidak dihitung. Lalu off dan on bergantian, 5 run per sisi:
 
 | Run | `jit` | Blok `JIT:` | JIT Total | Execution Time |
 |---|---|---|---|---|
@@ -407,7 +407,7 @@ Median `off` 609 ms (494 sampai 883), median `on` 718 ms (662 sampai 1047). Arah
 
 Versi skrip sebelumnya membuka psql baru di setiap run, jadi tiap run memakai backend baru dan mengukur hal lain, bukan replikasi seri ini. Itu juga petunjuk, belum terbukti, bahwa run awal yang sangat lambat (1209 dan 4857 ms) berasal dari sesi baru.
 
-Plan run median tiap sisi (run 7 dan run 6 di tabel):
+Plan run median tiap sisi (run 7 dan run 6 di tabel seri pertama):
 
 <details>
 <summary>Plan run 7 (492 ms, median `jit = off`, `work_mem = 64MB`)</summary>
@@ -525,7 +525,7 @@ Pilihan, dengan trade-off masing-masing:
 | `ALTER ROLE clinic SET jit = off;` | Semua query role itu, semua endpoint | Satu perintah, tanpa ubah kode. Berlaku juga untuk query yang justru terbantu JIT. |
 | `spring.datasource.hikari.connection-init-sql` | Setiap koneksi dari pool | Sama luasnya dengan `ALTER ROLE`, tetapi hidup di konfigurasi aplikasi. Kalau dipakai untuk `work_mem`, nilai besar berlaku di semua koneksi. |
 
-Rekomendasi untuk lab ini: `jit = off` lebih cepat pada median di kedua seri (arahnya konsisten, besarnya tidak) (selisih median sekitar 250 ms di seri pertama, 492 vs 745 ms, dan sekitar 110 ms di cek ulang, 609 vs 718 ms; dua seri di satu mesin, rentang tumpang tindih di seri kedua, jadi besar selisihnya tidak pasti), `work_mem` tidak: tidak ada spill di plan itu, dan nilai besar berisiko ke RAM (batasnya per node sort/hash per koneksi). Opsi yang paling sempit adalah `SET LOCAL jit = off` di transaksi laporan (butuh `@Transactional`), tetapi belum dicoba di aplikasi. Mematikan `jit` lewat `ALTER ROLE` atau `connection-init-sql` berisiko memperlambat query analitik lain yang justru terbantu JIT. Index tidak dicoba: query ini membaca semua baris `orders`, jadi index tidak mengurangi scan.
+Rekomendasi untuk lab ini: `jit = off` lebih cepat pada median di kedua seri. Selisihnya sekitar 250 ms di seri pertama (492 vs 745 ms) dan sekitar 110 ms di seri kedua (609 vs 718 ms). Arahnya konsisten, besarnya tidak, karena itu dua seri di satu mesin dan rentang seri kedua tumpang tindih. `work_mem` tidak diubah: tidak ada spill di plan itu, dan nilai besar berisiko ke RAM karena batasnya berlaku per node sort/hash per koneksi. Opsi yang paling sempit adalah `SET LOCAL jit = off` di transaksi laporan (butuh `@Transactional`), tetapi belum dicoba di aplikasi. Mematikan `jit` lewat `ALTER ROLE` atau `connection-init-sql` berisiko memperlambat query analitik lain yang justru terbantu JIT. Index tidak dicoba: query ini membaca semua baris `orders`, jadi index tidak mengurangi scan.
 
 Belum diimplementasikan dan belum diukur lewat endpoint.
 
