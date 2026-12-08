@@ -41,6 +41,11 @@ public class ProductController {
         return service.purchaseOptimisticProduct(id, request.quantity());
     }
 
+    @PostMapping("/{id}/purchase-atomic")
+    public Product purchaseAtomic(@PathVariable long id, @RequestBody PurchaseRequest request) {
+        return service.purchaseAtomicProduct(id, request.quantity());
+    }
+
     @GetMapping("/{id}")
     public Product get(@PathVariable long id) {
         return service.get(id);

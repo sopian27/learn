@@ -67,11 +67,18 @@ class ProductApiTest {
         purchasePessimistic(3, "{}").andExpect(status().isBadRequest());
         purchasePessimistic(99, "{\"quantity\":1}").andExpect(status().isNotFound());
 
-        mvc.perform(get("/products/3")).andExpect(content().json("{\"id\":3,\"stock\":1}", true));
+        purchase("atomic", 3, "{\"quantity\":4}").andExpect(status().isConflict());
+        purchase("atomic", 3, "{\"quantity\":0}").andExpect(status().isBadRequest());
+        purchase("atomic", 3, "{}").andExpect(status().isBadRequest());
+        purchase("atomic", 99, "{\"quantity\":1}").andExpect(status().isNotFound());
+        purchase("atomic", 3, "{\"quantity\":1}").andExpect(status().isOk())
+                .andExpect(content().json("{\"id\":3,\"stock\":0}", true));
+
+        mvc.perform(get("/products/3")).andExpect(content().json("{\"id\":3,\"stock\":0}", true));
     }
 
     @ParameterizedTest
-    @CsvSource({ "201, pessimistic", "202, optimistic" })
+    @CsvSource({ "201, pessimistic", "202, optimistic", "203, atomic" })
     void parallelPurchasesNeverOversell(long id, String strategy) throws Exception {
         create("{\"id\":%d,\"stock\":10}".formatted(id)).andExpect(status().isCreated());
         var start = new CountDownLatch(1);
@@ -104,6 +111,10 @@ class ProductApiTest {
 
     private ResultActions purchaseOptimistic(long id, String body) throws Exception {
         return mvc.perform(post("/products/{id}/purchase-optimistic", id).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    private ResultActions purchase(String strategy, long id, String body) throws Exception {
+        return mvc.perform(post("/products/{id}/purchase-" + strategy, id).contentType(MediaType.APPLICATION_JSON).content(body));
     }
 
     private ResultActions create(String body) throws Exception {

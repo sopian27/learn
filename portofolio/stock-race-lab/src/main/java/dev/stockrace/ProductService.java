@@ -1,5 +1,9 @@
 package dev.stockrace;
 
+import java.util.concurrent.atomic.AtomicLong;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
@@ -14,9 +18,11 @@ public class ProductService {
 
     // shortcut: retries immediately with no backoff, add jittered backoff if hot rows exhaust the attempts
     private static final int MAX_ATTEMPTS = 20;
+    private static final Logger log = LoggerFactory.getLogger(ProductService.class);
 
     private final ProductRepository repository;
     private final TransactionTemplate transaction;
+    private final AtomicLong retries = new AtomicLong();
 
     public ProductService(ProductRepository repository, PlatformTransactionManager transactionManager) {
         this.repository = repository;
@@ -45,8 +51,10 @@ public class ProductService {
                 return transaction.execute(status -> decreaseOnce(id, quantity));
             } catch (OptimisticLockingFailureException e) {
                 if (attempt == MAX_ATTEMPTS) {
+                    log.warn("optimistic retries exhausted: productId={} attempts={}", id, attempt);
                     throw e;
                 }
+                retries.incrementAndGet();
             }
         }
     }
@@ -82,6 +90,22 @@ public class ProductService {
         product.decreaseStock(quantity);
 
         return product;
+    }
+
+    @Transactional
+    public Product purchaseAtomicProduct(long id, Integer quantity) {
+        if (quantity == null || quantity <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "quantity > 0 is required");
+        }
+        if (repository.decreaseStockIfEnough(id, quantity) == 0) {
+            get(id);
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "insufficient stock");
+        }
+        return get(id);
+    }
+
+    long retryCount() {
+        return retries.get();
     }
 
     public Product get(long id) {

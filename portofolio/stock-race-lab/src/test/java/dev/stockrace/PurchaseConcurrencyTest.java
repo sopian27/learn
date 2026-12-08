@@ -35,10 +35,10 @@ class PurchaseConcurrencyTest {
     @Autowired
     ProductService service;
 
-    record Result(int sold, int outOfStock, int versionConflict, int stockLeft, long millis) {
+    record Result(int sold, int outOfStock, int versionConflict, int stockLeft, long retries, long millis) {
     }
 
-    // Both tests assert the same outcome on purpose: pessimistic and optimistic locking are different
+    // All tests assert the same outcome on purpose: the strategies are different
     // mechanisms that must give the same business result, so each needs its own proof.
     @Test
     void pessimisticSellsEveryItemExactlyOnce() throws Exception {
@@ -60,8 +60,19 @@ class PurchaseConcurrencyTest {
                 () -> assertEquals(0, result.versionConflict(), "version conflicts"));
     }
 
+    @Test
+    void atomicUpdateSellsEveryItemExactlyOnce() throws Exception {
+        Result result = race(103, service::purchaseAtomicProduct);
+
+        assertAll(
+                () -> assertEquals(STOCK, result.sold(), "sold"),
+                () -> assertEquals(0, result.stockLeft(), "stock left"),
+                () -> assertEquals(0, result.versionConflict(), "version conflicts"));
+    }
+
     private Result race(long id, BiConsumer<Long, Integer> purchase) throws Exception {
         service.create(id, STOCK);
+        long retriesBefore = service.retryCount();
         var start = new CountDownLatch(1);
         var futures = new ArrayList<Future<?>>();
         int sold = 0;
@@ -98,6 +109,7 @@ class PurchaseConcurrencyTest {
         }
 
         var result = new Result(sold, outOfStock, versionConflict, service.get(id).getStock(),
+                service.retryCount() - retriesBefore,
                 (System.nanoTime() - startedAt) / 1_000_000);
         System.out.println("product " + id + ": " + result);
         return result;

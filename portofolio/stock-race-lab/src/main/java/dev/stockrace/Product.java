@@ -1,5 +1,7 @@
 package dev.stockrace;
 
+import org.springframework.data.domain.Persistable;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
@@ -7,9 +9,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.Transient;
-
-import org.springframework.data.domain.Persistable;
-
 import jakarta.persistence.Version;
 
 @Entity
@@ -23,7 +22,7 @@ public class Product implements Persistable<Long> {
     // With a client-assigned id, save() would otherwise merge and silently overwrite an existing row.
     @Transient
     private boolean isNew = true;  
-      
+     
     @Version
     private Long version;
 
