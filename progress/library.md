@@ -299,3 +299,5 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 4.1 | Lesson 4.1 - Ubiquitous Language.md | 2026-12-02 | Dibuat |
 | system-design | 4.2 | Lesson 4.2 - Bounded Context.md | 2026-12-04 | Dibuat |
 | system-design | 4.3 | Lesson 4.3 - Context Mapping.md | 2026-12-07 | Dibuat |
+| system-design | 4.4 | Lesson 4.4 - Subdomain.md | 2026-12-08 | Dibuat |
+| system-design | 4.5 | Lesson 4.5 - Event Storming.md | 2026-12-08 | Dibuat |
