@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/portfolio
+    username: portfolio
+    password: ${DB_PASSWORD:portfolio} # local lab only
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # schema is owned by Flyway
+logging:
+  level:
+    org.hibernate.SQL: debug
+spring.jackson.generator.write-bigdecimal-as-plain: true
