@@ -10,7 +10,19 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate # schema is owned by Flyway
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
 logging:
   level:
     org.hibernate.SQL: debug
 spring.jackson.generator.write-bigdecimal-as-plain: true
+prices:
+  base-url: https://api.coingecko.com/api/v3
+  vs-currency: usd
+  # CoinGecko id -> ticker. Supported-coin list is still open (ADR 0003, Accepted criterion 2).
+  coins:
+    bitcoin: BTC
+    ethereum: ETH
