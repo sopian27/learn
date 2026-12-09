@@ -301,3 +301,6 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 4.3 | Lesson 4.3 - Context Mapping.md | 2026-12-07 | Dibuat |
 | system-design | 4.4 | Lesson 4.4 - Subdomain.md | 2026-12-08 | Dibuat |
 | system-design | 4.5 | Lesson 4.5 - Event Storming.md | 2026-12-08 | Dibuat |
+| system-design | 5.1 | Lesson 5.1 - Entity vs Value Object.md | 2026-12-08 | Dibuat |
+| system-design | 5.2 | Lesson 5.2 - Aggregate & Aggregate Root.md | 2026-12-09 | Dibuat |
+| system-design | 5.3 | Lesson 5.3 - Domain Event.md | 2026-12-09 | Dibuat |
