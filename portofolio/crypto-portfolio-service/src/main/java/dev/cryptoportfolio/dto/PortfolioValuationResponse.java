@@ -19,6 +19,7 @@ public record PortfolioValuationResponse(
         boolean complete,
         List<PositionValue> positions) {
 
+    // Declaration order is the severity order: PortfolioValuationService takes max(naturalOrder()).
     public enum Status { FRESH, STALE, UNAVAILABLE }
 
     /** price, priceAsOf and value are null when UNAVAILABLE, never 0. */

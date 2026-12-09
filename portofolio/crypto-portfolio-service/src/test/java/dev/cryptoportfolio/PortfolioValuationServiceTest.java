@@ -37,6 +37,13 @@ class PortfolioValuationServiceTest {
     }
 
     @Test
+    void statusDeclarationOrderIsSeverityOrder() {
+        assertThat(Status.values()).containsExactly(Status.FRESH, Status.STALE, Status.UNAVAILABLE);
+        assertThat(Status.STALE).isGreaterThan(Status.FRESH);
+        assertThat(Status.UNAVAILABLE).isGreaterThan(Status.STALE);
+    }
+
+    @Test
     void freshAndStalePositionsAreBothValuedAndTotalled() {
         when(portfolios.positions(1)).thenReturn(List.of(position("BTC", "2"), position("ETH", "10")));
         price("BTC", "100.5", NOW.minusSeconds(60));

@@ -132,7 +132,7 @@ Kegagalan poller hanya muncul di log (`log.error`), jadi dibutuhkan sinyal yang 
 
 ## Keputusan konsumsi harga
 
-Keempat keputusan ini adalah pilihan desain, bukan hasil pengukuran. Belum dicek ke kode endpoint portofolio.
+Keempat keputusan ini adalah pilihan desain, bukan hasil pengukuran. Keputusan ini sudah diterapkan di `PortfolioValuationService` (status dihitung saat baca, `UNAVAILABLE` bukan 0, `totalValue` parsial dengan `complete`, `priceStatus` = status terburuk) dan dicakup `PortfolioValuationServiceTest` serta `PortfolioControllerTest`. Yang belum diukur: efek TTL Redis pada beban DB.
 
 - **Status dihitung saat baca.** Redis (jika dipakai) hanya menyimpan harga dan `priceAsOf`; FRESH/STALE dihitung dari `priceAsOf` saat request. Dengan begitu TTL tidak memengaruhi benar-salahnya status. TTL hanya mengatur kapan Redis kosong dan jatuh ke DB (nilai stale yang sama), jadi TTL hanya soal beban DB. Jika suatu saat status disimpan di cache, TTL harus ≤ 5 menit (batas stale), kalau tidak data stale bisa terbaca FRESH.
 - **UNAVAILABLE, bukan 0.** Koin tanpa snapshot tampil UNAVAILABLE. Nilai 0 terlihat seperti harga asli dan menurunkan total secara diam-diam. `totalValue` hanya menjumlah posisi yang berharga dan membawa penanda parsial (`complete: false`).
