@@ -1,0 +1,15 @@
+warm_v exit=0
+warm_h exit=0
+warm_d exit=99
+v50 exit=0
+v200 exit=0
+v500 exit=99
+v1000 exit=99
+h50 exit=0
+h200 exit=99
+h500 exit=99
+d5 exit=99
+d20 exit=99
+d50 exit=99
+d100 exit=99
+DONE

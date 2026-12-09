@@ -1,0 +1,19 @@
+Limit  (cost=1883.41..1883.54 rows=50 width=106) (actual time=2.457..2.465 rows=50 loops=1)
+  Buffers: shared hit=32
+  ->  Sort  (cost=1883.41..1886.27 rows=1141 width=106) (actual time=2.455..2.459 rows=50 loops=1)
+        Sort Key: portfolio_transaction.created_at DESC, portfolio_transaction.id DESC
+        Sort Method: top-N heapsort  Memory: 38kB
+        Buffers: shared hit=32
+        ->  WindowAgg  (cost=1797.06..1845.51 rows=1141 width=106) (actual time=0.905..2.057 rows=1000 loops=1)
+              Buffers: shared hit=26
+              ->  Sort  (cost=1797.02..1799.87 rows=1141 width=34) (actual time=0.876..0.953 rows=1000 loops=1)
+                    Sort Key: portfolio_transaction.symbol, portfolio_transaction.created_at, portfolio_transaction.id
+                    Sort Method: quicksort  Memory: 79kB
+                    Buffers: shared hit=26
+                    ->  Index Scan using idx_transaction_portfolio_created_at on portfolio_transaction  (cost=0.42..1739.08 rows=1141 width=34) (actual time=0.043..0.184 rows=1000 loops=1)
+                          Index Cond: (portfolio_id = 1)
+                          Buffers: shared hit=23
+Planning:
+  Buffers: shared hit=159
+Planning Time: 0.997 ms
+Execution Time: 2.631 ms

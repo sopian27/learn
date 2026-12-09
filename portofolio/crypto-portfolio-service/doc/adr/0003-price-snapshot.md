@@ -6,7 +6,7 @@ Tanggal: 2026-12-09
 
 Accepted (2026-12-09)
 
-Syarat Accepted, terpenuhi per tanggal ini dengan batas yang tertulis di tiap butir (bukti di bagian hasil verifikasi dan Consequences; `mvn test` hijau, 59 tes, baris `Tests run:` di 0003-measurements.md):
+Syarat Accepted, terpenuhi per tanggal ini dengan batas yang tertulis di tiap butir (bukti di bagian hasil verifikasi dan Consequences; `mvn test` hijau, 59 tes saat verifikasi, baris `Tests run:` di 0003-measurements.md; suite sekarang 73 tes setelah Redis dan endpoint valuasi, belum dicatat di file pengukuran):
 
 1. Verifikasi endpoint live: `last_updated_at` selalu ada dan bukan null untuk koin yang didukung dengan `include_last_updated_at=true`, dan selisihnya terhadap jam DB (sumber `fetched_at`) masih dalam toleransi 1 menit.
 2. Daftar koin yang didukung ditetapkan. **Diputuskan:** `bitcoin` (BTC) dan `ethereum` (ETH), sesuai `prices.coins` di `application.yml`. Keduanya terukur diperbarui sekitar tiap 2 menit pada 4 siklus live (07:48-07:52 UTC), jauh di bawah batas STALE 5 menit. Menambah koin berarti mengukur frekuensi update-nya terhadap batas 5 menit dulu. Koin sepi yang tidak memperbarui `last_updated_at` akan STALE palsu, jadi jangan ditambahkan tanpa pengukuran itu.
@@ -136,12 +136,12 @@ Keempat keputusan ini adalah pilihan desain, bukan hasil pengukuran. Belum dicek
 
 - **Status dihitung saat baca.** Redis (jika dipakai) hanya menyimpan harga dan `priceAsOf`; FRESH/STALE dihitung dari `priceAsOf` saat request. Dengan begitu TTL tidak memengaruhi benar-salahnya status. TTL hanya mengatur kapan Redis kosong dan jatuh ke DB (nilai stale yang sama), jadi TTL hanya soal beban DB. Jika suatu saat status disimpan di cache, TTL harus ≤ 5 menit (batas stale), kalau tidak data stale bisa terbaca FRESH.
 - **UNAVAILABLE, bukan 0.** Koin tanpa snapshot tampil UNAVAILABLE. Nilai 0 terlihat seperti harga asli dan menurunkan total secara diam-diam. `totalValue` hanya menjumlah posisi yang berharga dan membawa penanda parsial.
-- **`priceAsOf` per posisi dan di level atas.** Tiap koin punya `last_updated_at` sendiri sehingga dicatat per posisi. Di level atas dipakai yang paling lama, karena total hanya seaktual data terlamanya.
+- **`priceAsOf` per posisi dan di level atas.** Endpoint valuasi mengisi keduanya; level atas null jika tidak ada posisi berharga. Tiap koin punya `last_updated_at` sendiri sehingga dicatat per posisi. Di level atas dipakai yang paling lama, karena total hanya seaktual data terlamanya.
 - **Tanpa circuit breaker di poller.** Pemanggilnya scheduler, bukan request user. Siklus gagal paling banyak membuang 8,5 detik per menit, dan endpoint baca dari DB. Breaker hanya menambah state tanpa melindungi apa pun.
 
 ## Di luar cakupan (belum diputuskan di ADR mana pun)
 
-- Nilai TTL Redis belum ditetapkan; menunggu data beban DB (lihat keputusan TTL di atas).
+- Nilai TTL Redis: sementara 30 detik (`prices.cache-ttl`), tebakan awal yang belum diukur terhadap beban DB. Cache dipakai `PriceService.latest` (cache-aside, Redis mati jatuh ke DB), yang dipanggil `GET /v1/portfolios/{id}/valuation`. Koin tanpa snapshot tidak di-cache (selalu ke DB).
 - Ambang alert gauge umur snapshot sudah diputuskan (lihat di atas, `> 300`). Yang belum diputuskan: memasang aturannya di Prometheus/Grafana, dan pengamanan endpoint actuator.
 - Non-goal: transaksi memakai harga yang dikirim client, bukan harga snapshot. Alasannya: transaksi harus mencatat harga yang benar-benar dipakai client saat bertransaksi, sedangkan snapshot bisa berumur sekitar 2,5 menit saat dibaca (cache CoinGecko sampai sekitar 60 detik, jeda poll sampai 60 detik, ditambah ketertinggalan `last_updated_at`; perkiraan, tidak diukur) atau berstatus STALE, sehingga memakainya mengubah catatan transaksi menjadi tebakan.
 

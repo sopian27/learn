@@ -1,0 +1,46 @@
+time="2026-12-09T16:46:57+07:00" level=warning msg="Insufficient VUs, reached 200 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=reads
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    dropped_iterations
+    ✗ 'count==0' count=243
+
+    http_req_duration
+    ✗ 'p(95)<300' p(95)=7.19s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2758    43.084109/s
+    checks_succeeded...: 100.00% 2758 out of 2758
+    checks_failed......: 0.00%   0 out of 2758
+
+    ✓ status 200
+
+    HTTP
+    http_req_duration..............: avg=2.38s p(50)=1.7s  p(90)=5.26s p(95)=7.19s p(99)=11.41s max=16.89s
+      { expected_response:true }...: avg=2.38s p(50)=1.7s  p(90)=5.26s p(95)=7.19s p(99)=11.41s max=16.89s
+    http_req_failed................: 0.00%  0 out of 2758
+    http_reqs......................: 2758   43.084109/s
+
+    EXECUTION
+    dropped_iterations.............: 243    3.796026/s
+    iteration_duration.............: avg=2.38s p(50)=1.71s p(90)=5.27s p(95)=7.19s p(99)=11.41s max=16.89s
+    iterations.....................: 2758   43.084109/s
+    vus............................: 3      min=3         max=200
+    vus_max........................: 200    min=50        max=200
+
+    NETWORK
+    data_received..................: 52 MB  808 kB/s
+    data_sent......................: 306 kB 4.8 kB/s
+
+
+
+time="2026-12-09T16:47:08+07:00" level=error msg="thresholds on metrics 'dropped_iterations, http_req_duration' have been crossed"

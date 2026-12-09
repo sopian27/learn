@@ -154,6 +154,48 @@ paths:
         '404':
           $ref: '#/components/responses/PortfolioNotFound'
 
+  /v1/portfolios/{id}/valuation:
+    parameters:
+      - $ref: '#/components/parameters/PortfolioId'
+    get:
+      x-owner: backend-team
+      tags: [portfolios]
+      operationId: getValuation
+      summary: Nilai portfolio dari harga terakhir
+      description: >-
+        Harga dibaca dari snapshot terakhir per simbol (cache Redis, lalu DB). Simbol
+        dicocokkan persis (case-sensitive). Koin tanpa snapshot berstatus UNAVAILABLE,
+        bukan harga 0, dan tidak ikut `totalValue`.
+      responses:
+        '200':
+          description: Valuasi, `positions` kosong jika belum ada transaksi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Valuation'
+              example:
+                vsCurrency: usd
+                totalValue: '32600.5'
+                priceAsOf: '2026-12-09T10:00:00Z'
+                complete: false
+                positions:
+                  - symbol: BTC
+                    quantity: '0.5'
+                    price: '65201'
+                    priceAsOf: '2026-12-09T10:00:00Z'
+                    value: '32600.5'
+                    status: FRESH
+                  - symbol: DOGE
+                    quantity: '100'
+                    price: null
+                    priceAsOf: null
+                    value: null
+                    status: UNAVAILABLE
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/PortfolioNotFound'
+
 components:
   parameters:
     PortfolioId:
@@ -261,6 +303,49 @@ components:
         totalCost:
           type: string
           description: Total biaya perolehan sisa posisi (metode rata-rata).
+
+    Valuation:
+      type: object
+      required: [vsCurrency, totalValue, priceAsOf, complete, positions]
+      properties:
+        vsCurrency:
+          type: string
+        totalValue:
+          type: string
+          description: Jumlah `value` posisi FRESH dan STALE saja.
+        priceAsOf:
+          type: [string, 'null']
+          format: date-time
+          description: >-
+            `priceAsOf` terlama di antara posisi berharga; null jika tidak ada.
+        complete:
+          type: boolean
+          description: false jika ada posisi UNAVAILABLE, artinya `totalValue` parsial.
+        positions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PositionValue'
+
+    PositionValue:
+      type: object
+      required: [symbol, quantity, price, priceAsOf, value, status]
+      properties:
+        symbol:
+          type: string
+        quantity:
+          type: string
+        price:
+          type: [string, 'null']
+        priceAsOf:
+          type: [string, 'null']
+          format: date-time
+        value:
+          type: [string, 'null']
+          description: quantity dikali price, tanpa pembulatan.
+        status:
+          type: string
+          enum: [FRESH, STALE, UNAVAILABLE]
+          description: STALE jika `priceAsOf` lebih dari 5 menit.
 
     Error:
       type: object

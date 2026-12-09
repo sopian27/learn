@@ -22,6 +22,8 @@ spring.jackson.generator.write-bigdecimal-as-plain: true
 prices:
   base-url: https://api.coingecko.com/api/v3
   vs-currency: usd
+  # Not measured: a cached price can lag the DB by up to this much, on top of the ~2.5 min age budget against the 5-minute STALE limit (ADR 0003).
+  cache-ttl: 30s
   # CoinGecko id -> ticker. This is the supported-coin list (ADR 0003): add a coin only after measuring its update frequency against the 5-minute STALE limit.
   coins:
     bitcoin: BTC
