@@ -57,7 +57,7 @@ public class PortfolioReportService {
     }
 
     // stripTrailingZeros turns 100 into 1E+2, which would be serialized as such; keep the scale at 0 or more.
-    private static BigDecimal plain(BigDecimal v) {
+    static BigDecimal plain(BigDecimal v) {
         BigDecimal s = v.stripTrailingZeros();
         return s.scale() < 0 ? s.setScale(0) : s;
     }

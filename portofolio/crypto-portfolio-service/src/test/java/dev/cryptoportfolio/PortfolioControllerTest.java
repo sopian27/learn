@@ -1,5 +1,7 @@
 package dev.cryptoportfolio;
 
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -12,7 +14,9 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -53,16 +57,44 @@ class PortfolioControllerTest {
     @Test
     void valuationSerializesUnavailableAsNullNotZero() throws Exception {
         when(valuations.valuation(org.mockito.ArgumentMatchers.eq(1L), org.mockito.ArgumentMatchers.any()))
-                .thenReturn(new dev.cryptoportfolio.dto.PortfolioValuationResponse("usd", "0", null, false, List.of(
+                .thenReturn(new dev.cryptoportfolio.dto.PortfolioValuationResponse("usd", null, null,
+                        dev.cryptoportfolio.dto.PortfolioValuationResponse.Status.UNAVAILABLE, false, List.of(
                         new dev.cryptoportfolio.dto.PortfolioValuationResponse.PositionValue("DOGE", "5", null, null,
                                 null, dev.cryptoportfolio.dto.PortfolioValuationResponse.Status.UNAVAILABLE))));
 
         mvc.perform(get("/v1/portfolios/1/valuation"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.complete").value(false))
+                .andExpect(jsonPath("$.totalValue").doesNotExist())
+                .andExpect(jsonPath("$.priceStatus").value("UNAVAILABLE"))
                 .andExpect(jsonPath("$.priceAsOf").doesNotExist())
                 .andExpect(jsonPath("$.positions[0].status").value("UNAVAILABLE"))
                 .andExpect(jsonPath("$.positions[0].value").doesNotExist());
+    }
+
+    @Test
+    void historyLimitOutOfRangeIs400() throws Exception {
+        for (String limit : new String[] { "0", "-1", "501", "abc" }) {
+            mvc.perform(get("/v1/portfolios/1/report/history").param("limit", limit))
+                    .andExpect(status().isBadRequest());
+        }
+        verifyNoInteractions(reports);
+    }
+
+    @Test
+    void historyLimitBoundsAreAccepted() throws Exception {
+        for (String limit : new String[] { "1", "500" }) {
+            mvc.perform(get("/v1/portfolios/1/report/history").param("limit", limit)).andExpect(status().isOk());
+        }
+        verify(reports).history(1, 1);
+        verify(reports).history(1, 500);
+    }
+
+    @Test
+    void historyOfUnknownPortfolioIs404() throws Exception {
+        when(reports.history(9, 100)).thenThrow(new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        mvc.perform(get("/v1/portfolios/9/report/history")).andExpect(status().isNotFound());
     }
 
     @Test

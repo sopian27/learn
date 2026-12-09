@@ -3,6 +3,7 @@ package dev.cryptoportfolio.price;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
 import org.slf4j.Logger;
@@ -36,7 +37,12 @@ public class PriceService {
         String key = "price:" + symbol + ":" + props.vsCurrency();
         String cached = readCache(key);
         if (cached != null) {
-            return Optional.of(decode(symbol, cached));
+            Optional<PriceQuote> hit = decode(symbol, cached);
+            if (hit.isPresent()) {
+                return hit;
+            }
+            log.warn("Corrupt cache value for {}, dropping and reading DB", key);
+            dropCache(key);
         }
         Optional<PriceQuote> fromDb = jdbc.query("""
                 SELECT price, last_updated_at FROM price_snapshot
@@ -68,8 +74,24 @@ public class PriceService {
         }
     }
 
-    private static PriceQuote decode(String symbol, String value) {
+    private void dropCache(String key) {
+        try {
+            redis.delete(key);
+        } catch (DataAccessException e) {
+            log.warn("Redis delete failed: {}", e.getMessage());
+        }
+    }
+
+    private static Optional<PriceQuote> decode(String symbol, String value) {
         int sep = value.indexOf('|');
-        return new PriceQuote(symbol, new BigDecimal(value.substring(0, sep)), Instant.parse(value.substring(sep + 1)));
+        if (sep < 0) {
+            return Optional.empty();
+        }
+        try {
+            return Optional.of(new PriceQuote(symbol, new BigDecimal(value.substring(0, sep)),
+                    Instant.parse(value.substring(sep + 1))));
+        } catch (NumberFormatException | DateTimeParseException e) {
+            return Optional.empty();
+        }
     }
 }

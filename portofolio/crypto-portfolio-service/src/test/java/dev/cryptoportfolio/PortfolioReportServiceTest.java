@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.server.ResponseStatusException;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -95,6 +96,8 @@ class PortfolioReportServiceTest {
 
     @Test
     void unknownPortfolioIs404() {
-        assertThatThrownBy(() -> reports.history(-1, 10)).isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> reports.history(-1, 10))
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        e -> assertThat(e.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND));
     }
 }

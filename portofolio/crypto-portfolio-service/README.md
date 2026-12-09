@@ -9,7 +9,7 @@ Service REST untuk mencatat transaksi `BUY`/`SELL` aset kripto per portfolio dan
 | `POST /v1/portfolios` | Membuat portfolio. Body: `{"name": "utama"}` | `201` |
 | `POST /v1/portfolios/{id}/transactions` | Mencatat transaksi. Wajib header `Idempotency-Key` (maksimum 100 karakter). Body: `{"symbol": "BTC", "type": "BUY", "quantity": "0.5", "price": "60000"}` | `201` |
 | `GET /v1/portfolios/{id}/positions` | Daftar posisi: `symbol`, `quantity`, `totalCost` | `200` |
-| `GET /v1/portfolios/{id}/valuation` | Nilai portfolio dari harga terakhir (`price_snapshot`, lewat cache Redis): `vsCurrency`, `totalValue`, `priceAsOf` (yang paling lama di antara posisi berharga, null jika tidak ada), `complete`, dan per posisi `price`, `priceAsOf`, `value`, `status` (`FRESH`, `STALE` lebih dari 5 menit, `UNAVAILABLE` tanpa snapshot, `price`/`value` null, bukan 0). `totalValue` hanya menjumlah posisi berharga; `complete=false` jika ada yang `UNAVAILABLE`. Simbol dicocokkan persis, jadi `btc` tidak cocok dengan `BTC` | `200` |
+| `GET /v1/portfolios/{id}/valuation` | Nilai portfolio dari harga terakhir (`price_snapshot`, lewat cache Redis): `vsCurrency`, `totalValue`, `priceAsOf` (yang paling lama di antara posisi berharga, null jika tidak ada), `priceStatus` (status terburuk di antara posisi; `FRESH` jika portfolio kosong), `complete`, dan per posisi `price`, `priceAsOf`, `value`, `status` (`FRESH`, `STALE` lebih dari 5 menit, `UNAVAILABLE` tanpa snapshot, `price`/`value` null, bukan 0). `totalValue` hanya menjumlah posisi berharga dan `null` jika ada posisi tetapi tidak satu pun berharga (`"0"` hanya untuk portfolio tanpa posisi); `complete=false` jika ada yang `UNAVAILABLE`. Semua harga kosong tetap `200` (alasan di ADR 0003). Angka desimal ditulis tanpa nol di belakang dan tanpa notasi ilmiah (`100`, bukan `1E+2`). Nilai cache Redis yang rusak dianggap miss: kunci dihapus, harga dibaca dari database. Simbol dicocokkan persis, jadi `btc` tidak cocok dengan `BTC` | `200` |
 
 Error:
 
@@ -272,7 +272,22 @@ Yang tidak dijelaskan data ini:
 
 - Waktu eksekusi 49 ms di database idle jauh di bawah p50 k6 pada d5 (197 ms) dan d20 (111 ms). Sekitar 60-150 ms berada di luar query: antrean pool, serialisasi, jaringan Docker, atau panas dingin cache. Jadi rencana query tidak menjelaskan anomali d5. Belum ada pengukuran yang memisahkan komponen itu.
 - Bila satu koneksi menjalankan query 49 ms, batas teoretis per koneksi sekitar 20 query/s, dan sekitar 200/s untuk 10 koneksi bila CPU cukup. Throughput terukur di d50 hanya 46/s, jadi database dan aplikasi berebut CPU dengan k6 di mesin yang sama atau ada hambatan lain. Ini hipotesis, belum diukur.
-- Perubahan (misalnya index `(portfolio_id, symbol, created_at, id)` agar sort bisa dilewati, atau memangkas riwayat yang dihitung) belum dicoba, dan tidak akan diubah tanpa baseline ulang yang sama.
+- Memangkas riwayat yang dihitung belum dicoba. Index baru sudah dicoba (bagian berikut) tetapi belum dimigrasi.
+
+### Eksperimen index `(portfolio_id, symbol, created_at, id)`
+
+Index dibuat manual di `portfolio_read` (bukan migrasi), `ANALYZE`, query yang sama dari `q.sql`, lalu index dihapus lagi. Mesin sedang dipakai hal lain, jadi waktu antar-run bergeser; baca sebagai arah, bukan angka final. Output mentah: `results/explain/idx_*.txt` dan `idxforced_*.txt`.
+
+| Kondisi (portfolio 95, 20.000 baris, `limit` 50) | Execution (ms) | Rencana |
+|---|---|---|
+| Index lama saja, run ulang di sesi ini (2 run) | 43,5 dan 51,7 | Bitmap Scan, Sort, WindowAgg |
+| Index baru, pilihan planner (2 run) | 85,1 dan 143,8 | Bitmap Index Scan pada index baru, Sort tetap ada |
+| Index baru, `enable_bitmapscan=off` dan `enable_seqscan=off` (2 run) | 24,4 dan 25,2 | Index Scan berurutan, tanpa Sort sebelum WindowAgg |
+
+- Dengan index baru planner tidak memilih jalur tanpa Sort: ia tetap memilih Bitmap Scan lalu Sort. Waktu 85-144 ms jauh di atas baseline, tetapi run itu berlangsung saat mesin terlihat lebih sibuk (run `limit` 1000 pada index sama: 97 dan 74 ms), jadi selisihnya tidak bisa dianggap efek index.
+- Bila jalur Index Scan dipaksa, Sort sebelum WindowAgg hilang dan waktu turun sekitar setengahnya (24-25 ms lawan 44-52 ms). Sisa biayanya WindowAgg 20.000 baris (sekitar 20 ms) dan top-N sort, jadi biaya tetap linier terhadap kedalaman riwayat.
+- Baseline pembanding diukur ulang di sesi ini dengan dua run saja dan outputnya tidak disimpan sebagai file. `limit` 50 portfolio 1 (dangkal) tidak berubah (2,4 dan 2,4 ms).
+- Kesimpulan sementara: index berpotensi memangkas sekitar 50% untuk portfolio dalam, tetapi planner belum mau memakainya dengan biaya dan statistik saat ini. Belum ada keputusan menambah migrasi: perlu ulangan lebih banyak di mesin idle, dan biaya tulis index tambahan pada tabel yang menerima insert belum diukur.
 
 ### Belum diukur
 

@@ -177,6 +177,7 @@ paths:
                 vsCurrency: usd
                 totalValue: '32600.5'
                 priceAsOf: '2026-12-09T10:00:00Z'
+                priceStatus: UNAVAILABLE
                 complete: false
                 positions:
                   - symbol: BTC
@@ -191,6 +192,62 @@ paths:
                     priceAsOf: null
                     value: null
                     status: UNAVAILABLE
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/PortfolioNotFound'
+
+  /v1/portfolios/{id}/report/history:
+    parameters:
+      - $ref: '#/components/parameters/PortfolioId'
+    get:
+      x-owner: backend-team
+      tags: [portfolios]
+      operationId: getTransactionHistory
+      summary: Riwayat transaksi dengan total berjalan per simbol
+      description: >-
+        Urutan terbaru dulu (`createdAt`, lalu `id`, menurun). `symbolSeq`, `runningQuantity`
+        dan `runningNetCash` dihitung dari seluruh riwayat simbol itu, bukan hanya baris yang
+        dikembalikan, jadi `limit` hanya memotong output. Biaya query naik seiring jumlah
+        transaksi portfolio, bukan `limit` (lihat README, bagian EXPLAIN).
+        `runningNetCash` negatif berarti uang bersih keluar (BUY lebih besar dari SELL).
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 500
+            default: 100
+      responses:
+        '200':
+          description: Baris riwayat, kosong jika belum ada transaksi
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TransactionHistoryRow'
+              example:
+                - id: 12
+                  symbol: BTC
+                  type: SELL
+                  quantity: '0.5'
+                  price: '70000'
+                  createdAt: '2026-12-09T10:00:00Z'
+                  symbolSeq: 2
+                  runningQuantity: '0.5'
+                  runningNetCash: '5000'
+                - id: 7
+                  symbol: BTC
+                  type: BUY
+                  quantity: '1'
+                  price: '30000'
+                  createdAt: '2026-12-08T10:00:00Z'
+                  symbolSeq: 1
+                  runningQuantity: '1'
+                  runningNetCash: '-30000'
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -292,6 +349,35 @@ components:
         price:
           type: string
 
+    TransactionHistoryRow:
+      type: object
+      required: [id, symbol, type, quantity, price, createdAt, symbolSeq, runningQuantity, runningNetCash]
+      properties:
+        id:
+          type: integer
+          format: int64
+        symbol:
+          type: string
+        type:
+          $ref: '#/components/schemas/TransactionType'
+        quantity:
+          type: string
+        price:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        symbolSeq:
+          type: integer
+          format: int64
+          description: Urutan transaksi dalam simbolnya, mulai dari 1.
+        runningQuantity:
+          type: string
+          description: Jumlah kumulatif simbol ini sampai baris ini (BUY plus, SELL minus).
+        runningNetCash:
+          type: string
+          description: Arus kas bersih kumulatif simbol ini (SELL plus, BUY minus).
+
     Position:
       type: object
       required: [symbol, quantity, totalCost]
@@ -306,13 +392,21 @@ components:
 
     Valuation:
       type: object
-      required: [vsCurrency, totalValue, priceAsOf, complete, positions]
+      required: [vsCurrency, totalValue, priceAsOf, priceStatus, complete, positions]
       properties:
         vsCurrency:
           type: string
         totalValue:
+          type: [string, 'null']
+          description: >-
+            Jumlah `value` posisi FRESH dan STALE saja. Null jika ada posisi tetapi tidak satu
+            pun punya harga (total tidak diketahui, bukan 0). "0" hanya untuk portfolio tanpa posisi.
+        priceStatus:
           type: string
-          description: Jumlah `value` posisi FRESH dan STALE saja.
+          enum: [FRESH, STALE, UNAVAILABLE]
+          description: >-
+            Status terburuk di antara posisi (UNAVAILABLE > STALE > FRESH); FRESH jika tidak ada posisi.
+            Membuat input STALE terlihat tanpa memindai `positions`.
         priceAsOf:
           type: [string, 'null']
           format: date-time

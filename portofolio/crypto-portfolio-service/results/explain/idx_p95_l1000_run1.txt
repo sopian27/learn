@@ -1,0 +1,27 @@
+                                                                         QUERY PLAN                                                                          
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=7154.00..7156.50 rows=1000 width=106) (actual time=96.346..96.514 rows=1000 loops=1)
+   Buffers: shared hit=342
+   ->  Sort  (cost=7154.00..7202.81 rows=19527 width=106) (actual time=96.343..96.415 rows=1000 loops=1)
+         Sort Key: portfolio_transaction.created_at DESC, portfolio_transaction.id DESC
+         Sort Method: top-N heapsort  Memory: 314kB
+         Buffers: shared hit=342
+         ->  WindowAgg  (cost=5253.50..6083.35 rows=19527 width=106) (actual time=34.357..82.177 rows=20000 loops=1)
+               Buffers: shared hit=336
+               ->  Sort  (cost=5253.45..5302.27 rows=19527 width=34) (actual time=34.243..37.958 rows=20000 loops=1)
+                     Sort Key: portfolio_transaction.symbol, portfolio_transaction.created_at, portfolio_transaction.id
+                     Sort Method: quicksort  Memory: 1862kB
+                     Buffers: shared hit=336
+                     ->  Bitmap Heap Scan on portfolio_transaction  (cost=627.76..3861.84 rows=19527 width=34) (actual time=0.910..5.012 rows=20000 loops=1)
+                           Recheck Cond: (portfolio_id = 95)
+                           Heap Blocks: exact=207
+                           Buffers: shared hit=333
+                           ->  Bitmap Index Scan on idx_exp_psct  (cost=0.00..622.88 rows=19527 width=0) (actual time=0.855..0.856 rows=20000 loops=1)
+                                 Index Cond: (portfolio_id = 95)
+                                 Buffers: shared hit=126
+ Planning:
+   Buffers: shared hit=180
+ Planning Time: 2.129 ms
+ Execution Time: 97.099 ms
+(23 rows)
+

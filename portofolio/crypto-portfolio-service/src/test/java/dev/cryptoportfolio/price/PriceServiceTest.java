@@ -105,6 +105,19 @@ class PriceServiceTest {
     }
 
     @Test
+    void corruptCacheValueIsTreatedAsMissAndRepaired() {
+        snapshot("BTC", "100", "2026-01-01T00:00:00Z", "2026-01-01T00:00:00Z");
+        for (String garbage : new String[] { "sampah", "abc|2026-01-01T00:00:00Z", "100|bukan-waktu", "|", "100|" }) {
+            redis.opsForValue().set("price:BTC:usd", garbage);
+
+            PriceQuote q = prices.latest("BTC").orElseThrow();
+
+            assertThat(q.price()).as(garbage).isEqualByComparingTo("100");
+            assertThat(redis.opsForValue().get("price:BTC:usd")).as(garbage).endsWith("|2026-01-01T00:00:00Z");
+        }
+    }
+
+    @Test
     void redisOutageFallsBackToDb() {
         snapshot("BTC", "100", "2026-01-01T00:00:00Z", "2026-01-01T00:00:00Z");
         LettuceConnectionFactory dead = new LettuceConnectionFactory(new RedisStandaloneConfiguration("localhost", 1));

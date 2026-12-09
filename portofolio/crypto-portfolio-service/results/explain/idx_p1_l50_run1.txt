@@ -1,0 +1,19 @@
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1805.46..1805.59 rows=50 width=106) (actual time=2.177..2.185 rows=50 loops=1)
+   Buffers: shared hit=31 read=9
+   ->  Sort  (cost=1805.46..1808.29 rows=1131 width=106) (actual time=2.174..2.178 rows=50 loops=1)
+         Sort Key: portfolio_transaction.created_at DESC, portfolio_transaction.id DESC
+         Sort Method: top-N heapsort  Memory: 38kB
+         Buffers: shared hit=31 read=9
+         ->  WindowAgg  (cost=1.99..1767.89 rows=1131 width=106) (actual time=0.226..1.811 rows=1000 loops=1)
+               Buffers: shared hit=25 read=9
+               ->  Index Scan using idx_exp_psct on portfolio_transaction  (cost=0.42..1722.65 rows=1131 width=34) (actual time=0.129..0.628 rows=1000 loops=1)
+                     Index Cond: (portfolio_id = 1)
+                     Buffers: shared hit=25 read=9
+ Planning:
+   Buffers: shared hit=179 read=1
+ Planning Time: 2.352 ms
+ Execution Time: 2.489 ms
+(15 rows)
+

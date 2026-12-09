@@ -45,9 +45,11 @@ class PortfolioValuationServiceTest {
         PortfolioValuationResponse r = service.valuation(1, NOW);
 
         assertThat(r.positions()).extracting(p -> p.status()).containsExactly(Status.FRESH, Status.STALE);
-        assertThat(r.positions().get(0).value()).isEqualTo("201.0");
-        assertThat(r.totalValue()).isEqualTo("231.0");
+        assertThat(r.positions().get(0).value()).isEqualTo("201");
+        assertThat(r.positions().get(0).price()).isEqualTo("100.5");
+        assertThat(r.totalValue()).isEqualTo("231");
         assertThat(r.priceAsOf()).isEqualTo(NOW.minusSeconds(6 * 60));
+        assertThat(r.priceStatus()).isEqualTo(Status.STALE);
         assertThat(r.complete()).isTrue();
     }
 
@@ -64,6 +66,7 @@ class PortfolioValuationServiceTest {
         assertThat(doge.price()).isNull();
         assertThat(doge.value()).isNull();
         assertThat(r.totalValue()).isEqualTo("100");
+        assertThat(r.priceStatus()).isEqualTo(Status.UNAVAILABLE);
         assertThat(r.complete()).isFalse();
     }
 
@@ -76,12 +79,38 @@ class PortfolioValuationServiceTest {
     }
 
     @Test
+    void trailingZerosFromTheDatabaseScaleAreStrippedLikeHistory() {
+        when(portfolios.positions(1)).thenReturn(List.of(position("BTC", "2")));
+        price("BTC", "100.500000000000000000", NOW);
+
+        PortfolioValuationResponse r = service.valuation(1, NOW);
+
+        assertThat(r.positions().get(0).price()).isEqualTo("100.5");
+        assertThat(r.totalValue()).isEqualTo("201");
+    }
+
+    @Test
+    void positionsWithNoPriceAtAllGiveNullTotalNotZero() {
+        when(portfolios.positions(1)).thenReturn(List.of(position("DOGE", "5")));
+        when(prices.latest("DOGE")).thenReturn(Optional.empty());
+
+        PortfolioValuationResponse r = service.valuation(1, NOW);
+
+        assertThat(r.totalValue()).isNull();
+        assertThat(r.priceStatus()).isEqualTo(Status.UNAVAILABLE);
+        assertThat(r.complete()).isFalse();
+        assertThat(r.priceAsOf()).isNull();
+        assertThat(r.positions()).extracting(p -> p.status()).containsExactly(Status.UNAVAILABLE);
+    }
+
+    @Test
     void emptyPortfolioIsCompleteWithZeroTotal() {
         when(portfolios.positions(1)).thenReturn(List.of());
 
         PortfolioValuationResponse r = service.valuation(1, NOW);
 
         assertThat(r.totalValue()).isEqualTo("0");
+        assertThat(r.priceStatus()).isEqualTo(Status.FRESH);
         assertThat(r.priceAsOf()).isNull();
         assertThat(r.complete()).isTrue();
     }
