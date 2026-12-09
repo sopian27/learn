@@ -1,5 +1,25 @@
 # crypto-portfolio-service
 
+Service REST untuk mencatat transaksi `BUY`/`SELL` aset kripto per portfolio dan membaca posisinya (jumlah dan total biaya per simbol). Fokusnya menjaga posisi tetap benar saat banyak request datang bersamaan: optimistic locking dengan retry (backoff dengan jitter), dan header `Idempotency-Key` supaya request yang diulang hanya tercatat sekali. Stack: Java 25, Spring Boot, PostgreSQL, Flyway.
+
+## Endpoint
+
+| Method dan path | Fungsi | Sukses |
+|---|---|---|
+| `POST /portfolios` | Membuat portfolio. Body: `{"name": "utama"}` | `201` |
+| `POST /portfolios/{id}/transactions` | Mencatat transaksi. Wajib header `Idempotency-Key` (maksimum 100 karakter). Body: `{"symbol": "BTC", "type": "BUY", "quantity": "0.5", "price": "60000"}` | `201` |
+| `GET /portfolios/{id}/positions` | Daftar posisi: `symbol`, `quantity`, `totalCost` | `200` |
+
+Error:
+
+- `400`: input tidak valid, misalnya desimal lebih dari 18 angka.
+- `404`: portfolio tidak ditemukan.
+- `409`: konflik tulis masih terjadi setelah 10 percobaan; boleh diulang dengan key yang sama.
+- `422`: `SELL` melebihi saldo, atau `Idempotency-Key` dipakai ulang dengan body berbeda.
+
+Kontrak API: [doc/openapi.yaml](doc/openapi.yaml).  
+Keputusan desain: [ADR 0001, optimistic locking](doc/adr/0001-optimistic-locking-posisi.md) dan [ADR 0002, idempotency key](doc/adr/0002-idempotency-key-transaksi.md).
+
 ## Test
 
 ```bash

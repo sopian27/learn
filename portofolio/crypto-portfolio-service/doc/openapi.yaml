@@ -1,0 +1,271 @@
+openapi: 3.1.0
+info:
+  title: Crypto Portfolio Service
+  version: 0.0.1
+  description: |
+    Mencatat transaksi BUY/SELL per portfolio dan menampilkan posisinya.
+    Service belum punya autentikasi.
+
+    Angka desimal dikembalikan sebagai string supaya presisi tidak hilang di klien.
+
+    Body error memakai format default Spring Boot. Pesan error tidak disertakan,
+    jadi klien hanya bisa membedakan error lewat status HTTP.
+servers:
+  - url: http://localhost:8080
+    description: Lokal
+security: []
+tags:
+  - name: portfolios
+
+paths:
+  /portfolios:
+    post:
+      tags: [portfolios]
+      operationId: createPortfolio
+      summary: Buat portfolio
+      description: Tidak idempotent. Request yang diulang membuat portfolio baru.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePortfolioRequest'
+            example:
+              name: Tabungan BTC
+      responses:
+        '201':
+          description: Portfolio dibuat
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolio'
+              example:
+                id: 1
+                name: Tabungan BTC
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+
+  /portfolios/{id}/transactions:
+    parameters:
+      - $ref: '#/components/parameters/PortfolioId'
+    post:
+      tags: [portfolios]
+      operationId: recordTransaction
+      summary: Catat transaksi BUY atau SELL
+      description: |
+        Idempotent per pasangan (portfolio, `Idempotency-Key`). Mengulang request dengan
+        key dan isi yang sama mengembalikan transaksi pertama dengan status 201, tanpa
+        mengubah posisi lagi. Angka dibandingkan berdasarkan nilai (`1` sama dengan `1.00`).
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+            pattern: '\S'
+          example: 7f1c9a52-3b0e-4d7a-9a53-2f4c1e8b6d10
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+            example:
+              symbol: BTC
+              type: BUY
+              quantity: '0.5'
+              price: '65000'
+      responses:
+        '201':
+          description: Transaksi dicatat, atau diputar ulang dari request sebelumnya
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+              example:
+                id: 10
+                symbol: BTC
+                type: BUY
+                quantity: '0.5'
+                price: '65000'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/PortfolioNotFound'
+        '409':
+          description: >-
+            Konflik update bersamaan, masih gagal setelah 10 percobaan.
+            Aman diulang dengan `Idempotency-Key` yang sama.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          description: >-
+            Jumlah SELL melebihi posisi, atau `Idempotency-Key` sudah dipakai
+            dengan isi yang berbeda.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Thread diinterupsi saat menunggu percobaan ulang
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /portfolios/{id}/positions:
+    parameters:
+      - $ref: '#/components/parameters/PortfolioId'
+    get:
+      tags: [portfolios]
+      operationId: listPositions
+      summary: Daftar posisi portfolio
+      description: >-
+        Tanpa pagination, urutan tidak dijamin. Posisi yang sudah habis dijual
+        tetap muncul dengan quantity "0".
+      responses:
+        '200':
+          description: Daftar posisi, kosong jika belum ada transaksi
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Position'
+              example:
+                - symbol: BTC
+                  quantity: '0.5'
+                  totalCost: '32500'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/PortfolioNotFound'
+
+components:
+  parameters:
+    PortfolioId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+
+  responses:
+    BadRequest:
+      description: Body, header, atau path parameter tidak valid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    PortfolioNotFound:
+      description: Portfolio tidak ditemukan
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    UnsupportedMediaType:
+      description: Content-Type bukan application/json
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    CreatePortfolioRequest:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          pattern: '\S'
+
+    Portfolio:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+
+    TransactionType:
+      type: string
+      enum: [BUY, SELL]
+
+    DecimalInput:
+      description: >-
+        Lebih besar dari 0, maksimal 20 digit sebelum koma dan 18 digit sesudahnya.
+        Boleh string atau number; string disarankan.
+      oneOf:
+        - type: string
+          pattern: '^(?=.*[1-9])\d{1,20}(\.\d{1,18})?$'
+        - type: number
+          exclusiveMinimum: 0
+
+    TransactionRequest:
+      type: object
+      required: [symbol, type, quantity, price]
+      properties:
+        symbol:
+          type: string
+          maxLength: 20
+          pattern: '\S'
+          description: Case-sensitive, `btc` dan `BTC` menjadi posisi berbeda.
+        type:
+          $ref: '#/components/schemas/TransactionType'
+        quantity:
+          $ref: '#/components/schemas/DecimalInput'
+        price:
+          $ref: '#/components/schemas/DecimalInput'
+
+    Transaction:
+      type: object
+      required: [id, symbol, type, quantity, price]
+      properties:
+        id:
+          type: integer
+          format: int64
+        symbol:
+          type: string
+        type:
+          $ref: '#/components/schemas/TransactionType'
+        quantity:
+          type: string
+        price:
+          type: string
+
+    Position:
+      type: object
+      required: [symbol, quantity, totalCost]
+      properties:
+        symbol:
+          type: string
+        quantity:
+          type: string
+        totalCost:
+          type: string
+          description: Total biaya perolehan sisa posisi (metode rata-rata).
+
+    Error:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        path:
+          type: string
