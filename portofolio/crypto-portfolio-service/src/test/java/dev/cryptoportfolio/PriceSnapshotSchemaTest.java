@@ -55,6 +55,17 @@ class PriceSnapshotSchemaTest {
     }
 
     @Test
+    void createdAtColumnsAreTimestamptz() {
+        var types = jdbc.queryForList("""
+                SELECT table_name FROM information_schema.columns
+                WHERE table_schema = 'public' AND column_name = 'created_at'
+                  AND table_name IN ('portfolio', 'portfolio_transaction')
+                  AND data_type = 'timestamp with time zone'
+                """, String.class);
+        assertThat(types).containsExactlyInAnyOrder("portfolio", "portfolio_transaction");
+    }
+
+    @Test
     void rejectsNonPositivePrice() {
         assertThatThrownBy(() -> insert("BTC", "usd", "0", "2026-01-01T00:00:00Z", "2026-01-01T00:00:00Z"))
                 .isInstanceOf(DataIntegrityViolationException.class)

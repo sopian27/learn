@@ -34,6 +34,31 @@ mvn test   # butuh Docker (Testcontainers)
 | 4. Desimal ke-19 ditolak | `nineteenthDecimalIsRejected` (HTTP `400`: `PortfolioControllerTest.nineteenthDecimalIs400`) |
 | 5. Dua `SELL` yang melebihi saldo, tepat satu berhasil | `onlyOneOfTwoOversizedSellsSucceeds` |
 
+## Zona waktu `created_at`
+
+Migration V1 membuat `portfolio.created_at` dan `portfolio_transaction.created_at` sebagai `TIMESTAMP` (tanpa zona). Nilai lama diperkirakan tertulis sebagai jam dinding Asia/Jakarta (WIB, UTC+7), bukan UTC; perkiraan ini berasal dari perbandingan dengan jam commit, bukan dari konfigurasi zona JVM. Migration [V4](src/main/resources/db/migration/V4__created_at_timestamptz.sql) mengubah kedua kolom ke `TIMESTAMPTZ` dengan `AT TIME ZONE 'Asia/Jakarta'`.
+
+Tampilan sepuluh baris terbaru `portfolio_transaction` di bawah hanya menunjukkan cara `timestamptz` ditampilkan: untuk instan apa pun, `utc_time` selalu 7 jam di belakang `jakarta_time`. Tabel ini bukan bukti bahwa konversi V4 benar.
+
+```text
+created_at             |utc_time               |jakarta_time           |
+-----------------------+-----------------------+-----------------------+
+2026-12-08 14:56:13.766|2026-12-08 07:56:13.766|2026-12-08 14:56:13.766|
+2026-12-08 14:56:13.554|2026-12-08 07:56:13.554|2026-12-08 14:56:13.554|
+2026-12-08 14:56:13.503|2026-12-08 07:56:13.503|2026-12-08 14:56:13.503|
+2026-12-08 14:56:13.373|2026-12-08 07:56:13.373|2026-12-08 14:56:13.373|
+2026-12-08 14:56:12.552|2026-12-08 07:56:12.552|2026-12-08 14:56:12.552|
+2026-12-08 14:56:12.252|2026-12-08 07:56:12.252|2026-12-08 14:56:12.252|
+2026-12-08 14:56:12.110|2026-12-08 07:56:12.110|2026-12-08 14:56:12.110|
+2026-12-08 14:56:11.785|2026-12-08 07:56:11.785|2026-12-08 14:56:11.785|
+2026-12-08 14:56:11.307|2026-12-08 07:56:11.307|2026-12-08 14:56:11.307|
+2026-12-08 14:56:11.252|2026-12-08 07:56:11.252|2026-12-08 14:56:11.252|
+```
+
+V4 sudah dijalankan lewat Flyway di DB dev pada 2026-12-09: `flyway_schema_history` berisi V1 sampai V4, jumlah baris tetap (1.669 dan 40.349), dan rentang `created_at` menjadi 07:41:19 sampai 07:56:14 UTC, tepat 7 jam lebih awal dari jam dinding lama. Kolom `created_at` kedua tabel kini bertipe `timestamp with time zone`. Bukti yang dipakai: backup sebelum revert dibandingkan per `id` dengan nilai sesudah V4 (1.669 dari 1.669 dan 40.349 dari 40.349 baris sama persis), dan di sesi `TimeZone = Asia/Jakarta` rentangnya 14:41:19 sampai 14:56:14 +07, sama dengan rentang jam dinding V1 yang tercatat sebelum V4. Batasnya: backup diambil setelah kolom berubah ke `timestamptz` di luar Flyway, jadi bukan salinan jam dinding V1 asli per baris, dan zona Jakarta untuk data V1 tetap perkiraan. Detail di ADR 0003. `ALTER COLUMN ... TYPE` menulis ulang tabel dan menahan kunci `ACCESS EXCLUSIVE`; untuk tabel besar jalankan di luar jam sibuk.
+
+Latar belakang dan batasnya ada di [ADR 0003](doc/adr/0003-price-snapshot.md). Database lain yang menjalankan V1 dengan zona JVM berbeda harus dicek zonanya sebelum V4.
+
 ## Load test (2026-12-08)
 
 Semua angka di bawah diukur **sebelum** retry memakai backoff dengan jitter. Efek backoff belum terukur: satu sesi perbandingan hot200 (dua kali sebelum, dua kali sesudah) dibuang karena hasil antar ulangan untuk kode yang sama berbeda jauh.

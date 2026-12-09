@@ -22,7 +22,7 @@ spring.jackson.generator.write-bigdecimal-as-plain: true
 prices:
   base-url: https://api.coingecko.com/api/v3
   vs-currency: usd
-  # CoinGecko id -> ticker. Supported-coin list is still open (ADR 0003, Accepted criterion 2).
+  # CoinGecko id -> ticker. This is the supported-coin list (ADR 0003): add a coin only after measuring its update frequency against the 5-minute STALE limit.
   coins:
     bitcoin: BTC
     ethereum: ETH
