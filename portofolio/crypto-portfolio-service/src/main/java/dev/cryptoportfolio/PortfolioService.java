@@ -3,8 +3,11 @@ package dev.cryptoportfolio;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.hibernate.exception.ConstraintViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
@@ -28,9 +31,11 @@ import dev.cryptoportfolio.repository.PositionRepository;
 @Service
 public class PortfolioService {
 
-    // shortcut: no backoff between attempts, add jitter if 409 shows up under real contention
     private static final int MAX_ATTEMPTS = 10;
+    private static final long BASE_BACKOFF_MS = 5;
+    private static final long MAX_BACKOFF_MS = 200;
     private static final int SCALE = 18;
+    private static final Logger log = LoggerFactory.getLogger(PortfolioService.class);
 
     private final PortfolioRepository portfolios;
     private final PositionRepository positions;
@@ -68,9 +73,26 @@ public class PortfolioService {
                 }
                 lastConflict = e;
             }
+            // A retry that later succeeds is invisible in the response; load tests count this line.
+            log.debug("Write conflict, attempt {}", attempt + 1);
+            if (attempt < MAX_ATTEMPTS - 1) {
+                backOff(attempt);
+            }
         }
         throw new ResponseStatusException(HttpStatus.CONFLICT, 
             "Concurrent update, try again", lastConflict);
+    }
+
+    // Full jitter: the whole delay is random, so writers that collided do not wake up together.
+    // Runs outside the transaction, so no database connection is held while waiting.
+    private static void backOff(int attempt) {
+        long ceiling = Math.min(MAX_BACKOFF_MS, BASE_BACKOFF_MS << attempt);
+        try {
+            Thread.sleep(ThreadLocalRandom.current().nextLong(ceiling + 1));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Interrupted", e);
+        }
     }
 
     public List<PositionResponse> positions(long portfolioId) {

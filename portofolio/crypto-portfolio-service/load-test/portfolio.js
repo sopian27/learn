@@ -1,5 +1,5 @@
 // Run: k6 run load-test/portfolio.js
-// Overrides: -e BASE_URL=... -e PORTFOLIOS=100 -e RATE=50 -e DURATION=2m
+// Overrides: -e BASE_URL=... -e PORTFOLIOS=100 -e RATE=50 -e DURATION=2m -e SYMBOLS=5
 // Every run inserts rows; reset between comparisons: docker compose down -v && docker compose up -d
 import http from 'k6/http';
 import { check, fail } from 'k6';
@@ -7,7 +7,9 @@ import exec from 'k6/execution';
 
 const BASE_URL = __ENV.BASE_URL || 'http://localhost:8080';
 const PORTFOLIOS = Number(__ENV.PORTFOLIOS || 100);
-const SYMBOLS = { BTC: 60000, ETH: 3000, SOL: 150, BNB: 550, ADA: 0.45 };
+const PRICES = { BTC: 60000, ETH: 3000, SOL: 150, BNB: 550, ADA: 0.45 };
+// SYMBOLS=1 with PORTFOLIOS=1 makes every write hit the same position row.
+const SYMBOLS = Object.keys(PRICES).slice(0, Number(__ENV.SYMBOLS || 5));
 
 // Rate and thresholds are assumptions, not an agreed SLO.
 export const options = {
@@ -40,7 +42,7 @@ const json = (name, extra) => ({
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 function transaction(symbol, type, quantity) {
-  const price = SYMBOLS[symbol] * (0.9 + Math.random() * 0.2);
+  const price = PRICES[symbol] * (0.9 + Math.random() * 0.2);
   return JSON.stringify({ symbol, type, quantity, price: price.toFixed(8) });
 }
 
@@ -59,7 +61,7 @@ export function setup() {
     const id = res.json('id');
     ids.push(id);
     // Large opening balance so later SELLs never hit 422 "Insufficient quantity".
-    for (const symbol of Object.keys(SYMBOLS)) {
+    for (const symbol of SYMBOLS) {
       const seeded = record(id, `seed-${run}-${symbol}`, transaction(symbol, 'BUY', '1000000'));
       if (seeded.status !== 201) fail(`seed ${symbol}: ${seeded.status} ${seeded.body}`);
     }
@@ -67,7 +69,8 @@ export function setup() {
   return { run, ids };
 }
 
-// Mix: 60% read positions, 25% BUY, 10% SELL, 4% idempotent replay, 1% create portfolio.
+// Mix: 60% read positions, 25% BUY, 14% SELL, 1% create portfolio.
+// 4% of iterations (all SELL) also replay their request, sequentially, not concurrently.
 export default function ({ run, ids }) {
   const id = pick(ids);
   const roll = Math.random();
@@ -85,7 +88,7 @@ export default function ({ run, ids }) {
   }
 
   const key = `${run}-${exec.scenario.iterationInTest}`;
-  const body = transaction(pick(Object.keys(SYMBOLS)), roll < 0.85 ? 'BUY' : 'SELL',
+  const body = transaction(pick(SYMBOLS), roll < 0.85 ? 'BUY' : 'SELL',
     (0.001 + Math.random()).toFixed(8));
   const first = record(id, key, body);
   check(first, { 'record 201': (r) => r.status === 201 });
