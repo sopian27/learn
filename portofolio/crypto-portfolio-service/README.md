@@ -6,9 +6,9 @@ Service REST untuk mencatat transaksi `BUY`/`SELL` aset kripto per portfolio dan
 
 | Method dan path | Fungsi | Sukses |
 |---|---|---|
-| `POST /portfolios` | Membuat portfolio. Body: `{"name": "utama"}` | `201` |
-| `POST /portfolios/{id}/transactions` | Mencatat transaksi. Wajib header `Idempotency-Key` (maksimum 100 karakter). Body: `{"symbol": "BTC", "type": "BUY", "quantity": "0.5", "price": "60000"}` | `201` |
-| `GET /portfolios/{id}/positions` | Daftar posisi: `symbol`, `quantity`, `totalCost` | `200` |
+| `POST /v1/portfolios` | Membuat portfolio. Body: `{"name": "utama"}` | `201` |
+| `POST /v1/portfolios/{id}/transactions` | Mencatat transaksi. Wajib header `Idempotency-Key` (maksimum 100 karakter). Body: `{"symbol": "BTC", "type": "BUY", "quantity": "0.5", "price": "60000"}` | `201` |
+| `GET /v1/portfolios/{id}/positions` | Daftar posisi: `symbol`, `quantity`, `totalCost` | `200` |
 
 Error:
 

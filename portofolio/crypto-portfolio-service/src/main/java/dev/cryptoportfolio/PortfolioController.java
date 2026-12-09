@@ -22,7 +22,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @RestController
-@RequestMapping("/portfolios")
+@RequestMapping("/v1/portfolios")
 public class PortfolioController {
 
     private final PortfolioService service;

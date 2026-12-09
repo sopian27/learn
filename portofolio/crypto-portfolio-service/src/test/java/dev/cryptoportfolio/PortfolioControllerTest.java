@@ -33,13 +33,13 @@ class PortfolioControllerTest {
 
     @Test
     void missingIdempotencyKeyIs400() throws Exception {
-        mvc.perform(post("/portfolios/1/transactions").contentType(MediaType.APPLICATION_JSON).content(buy("1")))
+        mvc.perform(post("/v1/portfolios/1/transactions").contentType(MediaType.APPLICATION_JSON).content(buy("1")))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void nineteenthDecimalIs400() throws Exception {
-        mvc.perform(post("/portfolios/1/transactions").header("Idempotency-Key", "k")
+        mvc.perform(post("/v1/portfolios/1/transactions").header("Idempotency-Key", "k")
                         .contentType(MediaType.APPLICATION_JSON).content(buy("0.0000000000000000001")))
                 .andExpect(status().isBadRequest());
     }
@@ -49,7 +49,7 @@ class PortfolioControllerTest {
         BigDecimal tiny = new BigDecimal("0.000000000000000001");
         when(service.positions(1)).thenReturn(List.of(new PositionResponse("BTC", tiny, tiny)));
 
-        mvc.perform(get("/portfolios/1/positions"))
+        mvc.perform(get("/v1/portfolios/1/positions"))
                 .andExpect(jsonPath("$[0].quantity").value("0.000000000000000001"));
     }
 }

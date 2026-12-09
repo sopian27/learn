@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-`POST /portfolios/{id}/transactions` menyimpan transaksi, membaca `position`, menghitung `quantity` dan `total_cost` baru, lalu menulisnya. Tanpa pengaman, request bersamaan pada satu posisi bisa saling menimpa atau menjual melebihi saldo.
+`POST /v1/portfolios/{id}/transactions` menyimpan transaksi, membaca `position`, menghitung `quantity` dan `total_cost` baru, lalu menulisnya. Tanpa pengaman, request bersamaan pada satu posisi bisa saling menimpa atau menjual melebihi saldo.
 
 Asumsi saat keputusan dibuat: rebutan pada satu posisi jarang. Belum ada data traffic.
 

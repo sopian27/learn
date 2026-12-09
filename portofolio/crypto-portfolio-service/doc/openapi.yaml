@@ -2,14 +2,16 @@ openapi: 3.1.0
 info:
   title: Crypto Portfolio Service
   version: 0.0.1
+  contact:
+    name: Pemilik service (pribadi)
+    email: owner@example.invalid
   description: |
     Mencatat transaksi BUY/SELL per portfolio dan menampilkan posisinya.
     Service belum punya autentikasi.
 
     Angka desimal dikembalikan sebagai string supaya presisi tidak hilang di klien.
 
-    Body error memakai format default Spring Boot. Pesan error tidak disertakan,
-    jadi klien hanya bisa membedakan error lewat status HTTP.
+    Error memakai format Problem Details (RFC 9457), `application/problem+json`.
 servers:
   - url: http://localhost:8080
     description: Lokal
@@ -18,8 +20,9 @@ tags:
   - name: portfolios
 
 paths:
-  /portfolios:
+  /v1/portfolios:
     post:
+      x-owner: backend-team
       tags: [portfolios]
       operationId: createPortfolio
       summary: Buat portfolio
@@ -47,10 +50,11 @@ paths:
         '415':
           $ref: '#/components/responses/UnsupportedMediaType'
 
-  /portfolios/{id}/transactions:
+  /v1/portfolios/{id}/transactions:
     parameters:
       - $ref: '#/components/parameters/PortfolioId'
     post:
+      x-owner: backend-team
       tags: [portfolios]
       operationId: recordTransaction
       summary: Catat transaksi BUY atau SELL
@@ -101,7 +105,7 @@ paths:
             Konflik update bersamaan, masih gagal setelah 10 percobaan.
             Aman diulang dengan `Idempotency-Key` yang sama.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
         '415':
@@ -111,20 +115,21 @@ paths:
             Jumlah SELL melebihi posisi, atau `Idempotency-Key` sudah dipakai
             dengan isi yang berbeda.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
         '503':
           description: Thread diinterupsi saat menunggu percobaan ulang
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/Error'
 
-  /portfolios/{id}/positions:
+  /v1/portfolios/{id}/positions:
     parameters:
       - $ref: '#/components/parameters/PortfolioId'
     get:
+      x-owner: backend-team
       tags: [portfolios]
       operationId: listPositions
       summary: Daftar posisi portfolio
@@ -163,19 +168,19 @@ components:
     BadRequest:
       description: Body, header, atau path parameter tidak valid
       content:
-        application/json:
+        application/problem+json:
           schema:
             $ref: '#/components/schemas/Error'
     PortfolioNotFound:
       description: Portfolio tidak ditemukan
       content:
-        application/json:
+        application/problem+json:
           schema:
             $ref: '#/components/schemas/Error'
     UnsupportedMediaType:
       description: Content-Type bukan application/json
       content:
-        application/json:
+        application/problem+json:
           schema:
             $ref: '#/components/schemas/Error'
 
@@ -260,12 +265,14 @@ components:
     Error:
       type: object
       properties:
-        timestamp:
+        type:
           type: string
-          format: date-time
+          format: uri
+        title:
+          type: string
         status:
           type: integer
-        error:
+        detail:
           type: string
-        path:
+        instance:
           type: string

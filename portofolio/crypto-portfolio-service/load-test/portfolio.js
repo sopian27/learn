@@ -47,7 +47,7 @@ function transaction(symbol, type, quantity) {
 }
 
 function record(id, key, body) {
-  return http.post(`${BASE_URL}/portfolios/${id}/transactions`, body,
+  return http.post(`${BASE_URL}/v1/portfolios/${id}/transactions`, body,
     json('record', { 'Idempotency-Key': key }));
 }
 
@@ -55,7 +55,7 @@ export function setup() {
   const run = Date.now().toString(36);
   const ids = [];
   for (let i = 0; i < PORTFOLIOS; i++) {
-    const res = http.post(`${BASE_URL}/portfolios`,
+    const res = http.post(`${BASE_URL}/v1/portfolios`,
       JSON.stringify({ name: `load-${run}-${i}` }), json('create'));
     if (res.status !== 201) fail(`create portfolio: ${res.status} ${res.body}`);
     const id = res.json('id');
@@ -76,12 +76,12 @@ export default function ({ run, ids }) {
   const roll = Math.random();
 
   if (roll < 0.60) {
-    const res = http.get(`${BASE_URL}/portfolios/${id}/positions`, { tags: { name: 'positions' } });
+    const res = http.get(`${BASE_URL}/v1/portfolios/${id}/positions`, { tags: { name: 'positions' } });
     check(res, { 'positions 200': (r) => r.status === 200 && r.json().length > 0 });
     return;
   }
   if (roll >= 0.99) {
-    const res = http.post(`${BASE_URL}/portfolios`,
+    const res = http.post(`${BASE_URL}/v1/portfolios`,
       JSON.stringify({ name: `load-${run}-extra` }), json('create'));
     check(res, { 'create 201': (r) => r.status === 201 });
     return;

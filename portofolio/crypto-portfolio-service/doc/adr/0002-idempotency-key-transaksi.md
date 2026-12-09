@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-Client bisa mengirim ulang `POST /portfolios/{id}/transactions` setelah timeout atau `409`. Tanpa pengaman, `BUY` atau `SELL` yang sama tercatat dua kali dan posisi menjadi salah. Pengiriman ulang juga bisa datang bersamaan dengan request pertama.
+Client bisa mengirim ulang `POST /v1/portfolios/{id}/transactions` setelah timeout atau `409`. Tanpa pengaman, `BUY` atau `SELL` yang sama tercatat dua kali dan posisi menjadi salah. Pengiriman ulang juga bisa datang bersamaan dengan request pertama.
 
 Alternatif yang tidak dipilih:
 
