@@ -8,7 +8,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.function.BiConsumer;
+import java.util.UUID;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +34,10 @@ class PurchaseConcurrencyTest {
 
     @Autowired
     ProductService service;
+
+    interface Purchase {
+        void accept(Long id, String key, Integer quantity);
+    }
 
     record Result(int sold, int outOfStock, int versionConflict, int stockLeft, long retries, long millis) {
     }
@@ -70,7 +74,7 @@ class PurchaseConcurrencyTest {
                 () -> assertEquals(0, result.versionConflict(), "version conflicts"));
     }
 
-    private Result race(long id, BiConsumer<Long, Integer> purchase) throws Exception {
+    private Result race(long id, Purchase purchase) throws Exception {
         service.create(id, STOCK);
         long retriesBefore = service.retryCount();
         var start = new CountDownLatch(1);
@@ -84,7 +88,7 @@ class PurchaseConcurrencyTest {
             for (int i = 0; i < BUYERS; i++) {
                 futures.add(executor.submit(() -> {
                     start.await();
-                    purchase.accept(id, 1);
+                    purchase.accept(id, UUID.randomUUID().toString(), 1);
                     return null;
                 }));
             }

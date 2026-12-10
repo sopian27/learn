@@ -3,6 +3,7 @@ package dev.stockrace;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -89,6 +90,7 @@ class ProductApiTest {
                 statuses.add(executor.submit(() -> {
                     start.await();
                     return mvc.perform(post("/products/{id}/purchase-" + strategy, id)
+                                    .header("Idempotency-Key", UUID.randomUUID().toString())
                                     .contentType(MediaType.APPLICATION_JSON).content("{\"quantity\":1}"))
                             .andReturn().getResponse().getStatus();
                 }));
@@ -106,15 +108,18 @@ class ProductApiTest {
     }
 
     private ResultActions purchasePessimistic(long id, String body) throws Exception {
-        return mvc.perform(post("/products/{id}/purchase-pessimistic", id).contentType(MediaType.APPLICATION_JSON).content(body));
+        return mvc.perform(post("/products/{id}/purchase-pessimistic", id).header("Idempotency-Key", UUID.randomUUID().toString())
+                .contentType(MediaType.APPLICATION_JSON).content(body));
     }
 
     private ResultActions purchaseOptimistic(long id, String body) throws Exception {
-        return mvc.perform(post("/products/{id}/purchase-optimistic", id).contentType(MediaType.APPLICATION_JSON).content(body));
+        return mvc.perform(post("/products/{id}/purchase-optimistic", id).header("Idempotency-Key", UUID.randomUUID().toString())
+                .contentType(MediaType.APPLICATION_JSON).content(body));
     }
 
     private ResultActions purchase(String strategy, long id, String body) throws Exception {
-        return mvc.perform(post("/products/{id}/purchase-" + strategy, id).contentType(MediaType.APPLICATION_JSON).content(body));
+        return mvc.perform(post("/products/{id}/purchase-" + strategy, id).header("Idempotency-Key", UUID.randomUUID().toString())
+                .contentType(MediaType.APPLICATION_JSON).content(body));
     }
 
     private ResultActions create(String body) throws Exception {

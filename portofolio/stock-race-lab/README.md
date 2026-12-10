@@ -111,7 +111,9 @@ Keputusan strategi dan alasannya dicatat di [ADR 0001](doc/adr/0001-strategi-loc
 | POST | `/products/{id}/purchase-optimistic` | `{"quantity":1}` |
 | POST | `/products/{id}/purchase-atomic` | `{"quantity":1}` |
 
-Status pembelian: 200 berhasil, 400 quantity tidak valid, 404 produk tidak ada, 409 stock kurang atau konflik versi.
+Ketiga endpoint pembelian mewajibkan header `Idempotency-Key` (1-100 karakter). Key yang sama dengan `quantity` yang sama membalas stock hasil pembelian pertama tanpa mengurangi stock lagi. Alasan dan batasnya ada di [ADR 0002](doc/adr/0002-idempotency-key-pembelian.md).
+
+Status pembelian: 200 berhasil atau replay, 400 quantity atau key tidak valid, 404 produk tidak ada, 409 stock kurang atau konflik versi, 422 key sama dengan `quantity` berbeda.
 
 Endpoint terpisah dibuat untuk perbandingan. Di aplikasi nyata, strategi locking tidak perlu terlihat di URL.
 
@@ -130,4 +132,3 @@ Angka percobaan dicetak oleh `PurchaseConcurrencyTest` dengan awalan `product 10
 ## Belum dikerjakan
 
 - Backoff dengan jitter untuk retry. Pada rebutan yang jauh lebih tinggi, 20 percobaan tanpa jeda bisa habis.
-- Idempotency key, supaya request yang diulang client tidak membeli dua kali.
