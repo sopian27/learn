@@ -304,3 +304,5 @@ Status: `Dibuat` = file written to vault, `Dibaca` = user confirmed read.
 | system-design | 5.1 | Lesson 5.1 - Entity vs Value Object.md | 2026-12-08 | Dibuat |
 | system-design | 5.2 | Lesson 5.2 - Aggregate & Aggregate Root.md | 2026-12-09 | Dibuat |
 | system-design | 5.3 | Lesson 5.3 - Domain Event.md | 2026-12-09 | Dibuat |
+| system-design | 5.4 | Lesson 5.4 - Repository Pattern (Versi DDD).md | 2026-12-10 | Dibuat |
+| system-design | 5.5 | Lesson 5.5 - Anti-Corruption Layer.md | 2026-12-11 | Dibuat |
