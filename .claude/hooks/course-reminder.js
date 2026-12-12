@@ -125,6 +125,11 @@ function localToday() {
 
 if (require.main === module) {
   const root = path.resolve(__dirname, '..', '..');
+  // DIAGNOSTIK SEMENTARA: hapus setelah masalah "pengingat tidak muncul" selesai.
+  fs.appendFileSync(
+    path.join(root, '.claude', 'reminder-debug.log'),
+    `${new Date().toISOString()} cwd=${process.cwd()} proj=${process.env.CLAUDE_PROJECT_DIR} node=${process.version}\n`
+  );
   const out = run({
     roadmapPath: path.join(root, 'progress', 'roadmap.md'),
     quotesDir: 'C:\\Users\\eluon\\OneDrive\\Documents\\Obsidian Vault\\quotes',
