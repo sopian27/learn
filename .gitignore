@@ -6,3 +6,5 @@ progress/communication-log.md
 playground/note.txt
 playground/note.txt
 playground/backend-fundamentals/SessionAnalyticsDemo-leak.hprof
+
+.claude/reminder-state.json
