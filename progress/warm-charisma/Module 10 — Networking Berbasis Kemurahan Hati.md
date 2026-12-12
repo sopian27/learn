@@ -1,11 +1,11 @@
 ﻿# Networking Berbasis Kemurahan Hati
 
-   # Networking sebagai hubungan, bukan koleksi kontak
+## Networking sebagai hubungan, bukan koleksi kontak
 
-   # Membuka relasi baru di acara/kumpul
+## Membuka relasi baru di acara/kumpul
 
-   # Follow-up yang tulus
+## Follow-up yang tulus
 
-   # Memelihara relasi jangka panjang
+## Memelihara relasi jangka panjang
 
 

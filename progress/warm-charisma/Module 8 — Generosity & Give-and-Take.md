@@ -1,11 +1,11 @@
 ﻿# Generosity & Give-and-Take
 
-   # Givers, takers, matchers
+## Givers, takers, matchers
 
-   # Memberi nilai sebelum meminta
+## Memberi nilai sebelum meminta
 
-   # Menghindari generosity yang jadi beban
+## Menghindari generosity yang jadi beban
 
-   # Menerima dengan anggun
+## Menerima dengan anggun
 
 

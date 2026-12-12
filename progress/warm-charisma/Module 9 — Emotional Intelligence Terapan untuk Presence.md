@@ -1,11 +1,11 @@
 ﻿# Emotional Intelligence Terapan untuk Presence
 
-   # Emotional expressivity
+## Emotional expressivity
 
-   # Emotional control di momen menekan
+## Emotional control di momen menekan
 
-   # Membaca "suhu emosi" ruangan/kelompok
+## Membaca "suhu emosi" ruangan/kelompok
 
-   # Pulih cepat dari momen sosial canggung
+## Pulih cepat dari momen sosial canggung
 
 

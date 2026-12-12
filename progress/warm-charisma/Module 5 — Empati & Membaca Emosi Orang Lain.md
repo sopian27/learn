@@ -1,11 +1,11 @@
 ﻿# Empati & Membaca Emosi Orang Lain
 
-   # Empathic accuracy
+## Empathic accuracy
 
-   # Merespons emosi, bukan cuma isi kalimat
+## Merespons emosi, bukan cuma isi kalimat
 
-   # Empati di momen sulit
+## Empati di momen sulit
 
-   # Kalibrasi empati ke kedekatan hubungan
+## Kalibrasi empati ke kedekatan hubungan
 
 
