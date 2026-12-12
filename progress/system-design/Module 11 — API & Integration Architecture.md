@@ -1,13 +1,13 @@
 ﻿# API & Integration Architecture
 
-   # API Gateway
+## API Gateway
 
-   # Backend-for-Frontend (BFF)
+## Backend-for-Frontend (BFF)
 
-   # Strategi API versioning yang sepadan untuk sistem besar
+## Strategi API versioning yang sepadan untuk sistem besar
 
-   # REST vs GraphQL vs gRPC
+## REST vs GraphQL vs gRPC
 
-   # API sebagai produk
+## API sebagai produk
 
 

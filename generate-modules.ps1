@@ -1,5 +1,5 @@
 #.\generate-modules.ps1 d:\learn\courses\communication-skills\roadmap.md D:\learn\progress\communication-skills
-# Generate satu file per MODULE: "Module N - Judul.md", berisi tree: "# Modul" lalu tiap lesson (sub-module) "   # Judul"
+# Generate satu file per MODULE: "Module N - Judul.md", berisi tree: "# Modul" lalu tiap lesson (sub-module) "## Judul"
 
 param(
     [Parameter(Mandatory = $true)]
@@ -53,7 +53,7 @@ for ($i = 0; $i -lt $moduleMatches.Count; $i++) {
     foreach ($lm in [regex]::Matches($block, '(?m)^\s*[*-]\s*\[[ xX]\]\s*(.+?)\s*$')) {
         $lessonTitle = ($lm.Groups[1].Value -split ':|\s[\u2014\u2013]\s', 2)[0].Trim()
         $lessonTitle = $lessonTitle -replace '^\d+\.\d+\s+', ''   # buang nomor "2.1 " kalau roadmap sudah menyertakan
-        $lessonBody += "   # $lessonTitle`n`n"
+        $lessonBody += "## $lessonTitle`n`n"
     }
 
     # Judul bisa mengandung ":" dll yang ilegal di nama file Windows

@@ -1,13 +1,13 @@
 ﻿# Scalability & Reliability Patterns
 
-   # Load Balancing
+## Load Balancing
 
-   # Horizontal vs Vertical Scaling
+## Horizontal vs Vertical Scaling
 
-   # Resiliency patterns di level arsitektur
+## Resiliency patterns di level arsitektur
 
-   # Rate Limiting & Backpressure
+## Rate Limiting & Backpressure
 
-   # Idempotency di level arsitektur
+## Idempotency di level arsitektur
 
 

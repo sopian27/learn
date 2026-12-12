@@ -1,13 +1,11 @@
 ﻿# Monolith, Modular Monolith & Microservices
 
-   # Monolith klasik
+## Monolith klasik
 
-   # Conway's Law
+## Conway's Law
 
-   # Modular Monolith
+## Modular Monolith
 
-   # Microservices
+## Microservices
 
-   # Strategi migrasi
-
-
+## Strategi migrasi

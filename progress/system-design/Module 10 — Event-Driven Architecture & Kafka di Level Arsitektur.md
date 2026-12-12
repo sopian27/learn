@@ -1,13 +1,13 @@
 ﻿# Event-Driven Architecture & Kafka di Level Arsitektur
 
-   # Event-driven architecture topology
+## Event-driven architecture topology
 
-   # Outbox Pattern
+## Outbox Pattern
 
-   # Exactly-once semantics
+## Exactly-once semantics
 
-   # Schema evolution
+## Schema evolution
 
-   # Kafka sebagai backbone arsitektur
+## Kafka sebagai backbone arsitektur
 
 

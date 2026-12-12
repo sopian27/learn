@@ -1,13 +1,13 @@
 ﻿# Security & Observability Architecture
 
-   # Security architecture
+## Security architecture
 
-   # Authentication & authorization di level arsitektur terdistribusi
+## Authentication & authorization di level arsitektur terdistribusi
 
-   # Observability architecture
+## Observability architecture
 
-   # Architecture governance
+## Architecture governance
 
-   # Studi kasus
+## Studi kasus
 
 

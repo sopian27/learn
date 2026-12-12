@@ -1,13 +1,13 @@
 ﻿# Komunikasi Antar-Service & Distributed Transaction
 
-   # Synchronous communication
+## Synchronous communication
 
-   # Asynchronous communication
+## Asynchronous communication
 
-   # Saga Pattern
+## Saga Pattern
 
-   # CQRS (Command Query Responsibility Segregation)
+## CQRS (Command Query Responsibility Segregation)
 
-   # Event Sourcing dasar
+## Event Sourcing dasar
 
 

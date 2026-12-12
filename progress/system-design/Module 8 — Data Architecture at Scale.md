@@ -1,13 +1,13 @@
 ﻿# Data Architecture at Scale
 
-   # Database-per-service vs shared database
+## Database-per-service vs shared database
 
-   # Sharding & Partitioning
+## Sharding & Partitioning
 
-   # Replication
+## Replication
 
-   # CAP Theorem & PACELC
+## CAP Theorem & PACELC
 
-   # Consistency model
+## Consistency model
 
 
