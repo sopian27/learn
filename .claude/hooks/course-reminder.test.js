@@ -197,3 +197,14 @@ test('run: course finished tidak muncul', () => {
   const f = fixture({ roadmap: '# Course Aktif\n* **Done** — Status: **Selesai (2026-08-16)**\n' });
   assert.strictEqual(run({ ...f, today: '2026-12-12' }), '');
 });
+
+test('run: state tidak bisa ditulis (path = direktori) = pengingat tetap dikembalikan, tidak melempar', () => {
+  const f = fixture({ roadmap: STALE });
+  fs.mkdirSync(f.statePath);
+  assert.match(run({ ...f, today: '2026-12-12' }), /^Course A: 8 hari/);
+});
+
+test('parse: Status Paused ditandai finished, dengan atau tanpa bold', () => {
+  const text = '# Course Aktif\n* **P1** — Status: Paused (2026-12-15)\n* **P2** — Status: **Paused**\n';
+  assert.deepStrictEqual(parseActiveCourses(text).map((c) => c.finished), [true, true]);
+});

@@ -32,7 +32,7 @@ function parseActiveCourses(roadmapText) {
     const marker = /\[progres-terakhir: (\d{4}-\d{2}-\d{2})\]/.exec(lines[i]);
     courses.push({
       name: bold[1].split(' — ')[0],
-      finished: lines[i].includes('Status: **Selesai'),
+      finished: /Status:\s*\**\s*(Selesai|Paused)/i.test(lines[i]),
       lastProgress: marker && parseIsoDate(marker[1]) !== null ? marker[1] : null,
     });
   }
@@ -109,7 +109,11 @@ function run({ roadmapPath, quotesDir, statePath, today }) {
     .join('\n');
 
   // State hanya ditulis saat ada yang ditampilkan, supaya hari bersih tidak mengunci pengingat besok.
-  fs.writeFileSync(statePath, JSON.stringify({ lastShown: today }));
+  try {
+    fs.writeFileSync(statePath, JSON.stringify({ lastShown: today }));
+  } catch {
+    // kunci tak tertulis (EPERM/EBUSY/direktori): pengingat boleh berulang hari ini, lebih baik daripada diam selamanya
+  }
   return text;
 }
 
