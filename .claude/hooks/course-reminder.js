@@ -1,3 +1,6 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
 const MS_PER_DAY = 86400000;
 
 function parseIsoDate(iso) {
@@ -46,4 +49,29 @@ function staleCourses(courses, today, threshold = 7) {
   return stale;
 }
 
-module.exports = { parseActiveCourses, daysSince, staleCourses };
+function dayOfYear(isoDate) {
+  const ms = parseIsoDate(isoDate);
+  const year = new Date(ms).getUTCFullYear();
+  return Math.round((ms - Date.UTC(year, 0, 0)) / MS_PER_DAY);
+}
+
+function pickQuote(quotesDir, day) {
+  let files;
+  try {
+    files = fs.readdirSync(quotesDir).filter((f) => f.endsWith('.md')).sort();
+  } catch {
+    return null;
+  }
+  const quotes = [];
+  for (const f of files) {
+    try {
+      const m = /^> "(.+)"\s*$/m.exec(fs.readFileSync(path.join(quotesDir, f), 'utf8'));
+      if (m) quotes.push(m[1]);
+    } catch {
+      // file tak terbaca dilewati; satu catatan rusak tidak boleh mematikan pengingat
+    }
+  }
+  return quotes.length === 0 ? null : quotes[day % quotes.length];
+}
+
+module.exports = { parseActiveCourses, daysSince, staleCourses, dayOfYear, pickQuote };
