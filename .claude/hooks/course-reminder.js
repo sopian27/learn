@@ -74,4 +74,60 @@ function pickQuote(quotesDir, day) {
   return quotes.length === 0 ? null : quotes[day % quotes.length];
 }
 
-module.exports = { parseActiveCourses, daysSince, staleCourses, dayOfYear, pickQuote };
+function readLastShown(statePath) {
+  try {
+    return JSON.parse(fs.readFileSync(statePath, 'utf8')).lastShown ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function run({ roadmapPath, quotesDir, statePath, today }) {
+  if (readLastShown(statePath) === today) return '';
+
+  let roadmap;
+  try {
+    roadmap = fs.readFileSync(roadmapPath, 'utf8');
+  } catch {
+    return `Pengingat course: roadmap tidak bisa dibaca (${roadmapPath}).`;
+  }
+  if (!/^# Course Aktif\b/m.test(roadmap)) {
+    return 'Pengingat course: bagian "Course Aktif" tidak ditemukan di roadmap.';
+  }
+
+  const stale = staleCourses(parseActiveCourses(roadmap), today);
+  if (stale.length === 0) return '';
+
+  const quote = pickQuote(quotesDir, dayOfYear(today));
+  const quotePart = quote ? ` "${quote}"` : '';
+  const text = stale
+    .map((c) =>
+      c.days === null
+        ? `${c.name}: tanggal progres belum tercatat`
+        : `${c.name}: ${c.days} hari tanpa progres.${quotePart} Lanjut, atau pause kalau memang perlu.`
+    )
+    .join('\n');
+
+  // State hanya ditulis saat ada yang ditampilkan, supaya hari bersih tidak mengunci pengingat besok.
+  fs.writeFileSync(statePath, JSON.stringify({ lastShown: today }));
+  return text;
+}
+
+function localToday() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+if (require.main === module) {
+  const root = path.resolve(__dirname, '..', '..');
+  const out = run({
+    roadmapPath: path.join(root, 'progress', 'roadmap.md'),
+    quotesDir: 'C:\\Users\\eluon\\OneDrive\\Documents\\Obsidian Vault\\quotes',
+    statePath: path.join(root, '.claude', 'reminder-state.json'),
+    today: localToday(),
+  });
+  if (out) process.stdout.write(out + '\n');
+}
+
+module.exports = { parseActiveCourses, daysSince, staleCourses, dayOfYear, pickQuote, run };

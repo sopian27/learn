@@ -119,3 +119,81 @@ test('quote: semua file tanpa kutipan = null', () => {
   note(dir, 'a.md', 'kosong\n');
   assert.strictEqual(pickQuote(dir, 1), null);
 });
+
+const { run } = require('./course-reminder.js');
+
+function fixture({ roadmap, quotes = ['> "Kutipan uji."\n'], state } = {}) {
+  const dir = tmpDir();
+  const quotesDir = path.join(dir, 'quotes');
+  fs.mkdirSync(quotesDir);
+  quotes.forEach((q, i) => note(quotesDir, `q${i}.md`, q));
+  const roadmapPath = path.join(dir, 'roadmap.md');
+  if (roadmap !== undefined) fs.writeFileSync(roadmapPath, roadmap);
+  const statePath = path.join(dir, 'state.json');
+  if (state !== undefined) fs.writeFileSync(statePath, state);
+  return { roadmapPath, quotesDir, statePath };
+}
+const STALE = '# Course Aktif\n* **Course A** — Status: In Progress [progres-terakhir: 2026-12-04]\n';
+
+test('run: tidak ada course stagnan = "" dan state tidak ditulis', () => {
+  const f = fixture({ roadmap: '# Course Aktif\n* **A** [progres-terakhir: 2026-12-10]\n' });
+  assert.strictEqual(run({ ...f, today: '2026-12-12' }), '');
+  assert.strictEqual(fs.existsSync(f.statePath), false);
+});
+
+test('run: course 8 hari = satu baris sesuai format, state lastShown = today', () => {
+  const f = fixture({ roadmap: STALE });
+  assert.strictEqual(
+    run({ ...f, today: '2026-12-12' }),
+    'Course A: 8 hari tanpa progres. "Kutipan uji." Lanjut, atau pause kalau memang perlu.'
+  );
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(f.statePath, 'utf8')), { lastShown: '2026-12-12' });
+});
+
+test('run: panggilan kedua di hari yang sama = ""', () => {
+  const f = fixture({ roadmap: STALE });
+  run({ ...f, today: '2026-12-12' });
+  assert.strictEqual(run({ ...f, today: '2026-12-12' }), '');
+});
+
+test('run: state kemarin, hari baru = pengingat tampil lagi', () => {
+  const f = fixture({ roadmap: STALE, state: '{"lastShown":"2026-12-11"}' });
+  assert.match(run({ ...f, today: '2026-12-12' }), /^Course A: 8 hari/);
+});
+
+test('run: state bukan JSON valid = pengingat tetap tampil, state ditimpa JSON valid', () => {
+  const f = fixture({ roadmap: STALE, state: '{rusak' });
+  assert.match(run({ ...f, today: '2026-12-12' }), /^Course A: 8 hari/);
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(f.statePath, 'utf8')), { lastShown: '2026-12-12' });
+});
+
+test('run: field hilang = "<Course>: tanggal progres belum tercatat"', () => {
+  const f = fixture({ roadmap: '# Course Aktif\n* **B** — Status: In Progress\n' });
+  assert.strictEqual(run({ ...f, today: '2026-12-12' }), 'B: tanggal progres belum tercatat');
+});
+
+test('run: quotes kosong = baris tanpa bagian kutipan', () => {
+  const f = fixture({ roadmap: STALE, quotes: [] });
+  assert.strictEqual(
+    run({ ...f, today: '2026-12-12' }),
+    'Course A: 8 hari tanpa progres. Lanjut, atau pause kalau memang perlu.'
+  );
+});
+
+test('run: roadmap tidak ada = satu baris peringatan, tidak melempar, state tidak ditulis', () => {
+  const f = fixture({});
+  const out = run({ ...f, today: '2026-12-12' });
+  assert.match(out, /^Pengingat course: .*roadmap/);
+  assert.strictEqual(out.includes('\n'), false);
+  assert.strictEqual(fs.existsSync(f.statePath), false);
+});
+
+test('run: roadmap tanpa bagian Course Aktif = satu baris peringatan', () => {
+  const f = fixture({ roadmap: '# Lain\n* **X**\n' });
+  assert.match(run({ ...f, today: '2026-12-12' }), /^Pengingat course: .*Course Aktif/);
+});
+
+test('run: course finished tidak muncul', () => {
+  const f = fixture({ roadmap: '# Course Aktif\n* **Done** — Status: **Selesai (2026-08-16)**\n' });
+  assert.strictEqual(run({ ...f, today: '2026-12-12' }), '');
+});
